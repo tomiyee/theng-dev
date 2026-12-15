@@ -81,11 +81,12 @@ const AboutMeSection: FC = () => {
             sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.8) })}
           >
             I am a <Strong>UX Designer</Strong> and{' '}
-            <Strong>Full-Stack Engineer</Strong> with a background in crafting
-            user-centric digital experiences and a passion for accessible
-            design. My mission is to make technology accessible, and I thrive on
-            the challenge of blending cutting-edge technology with intuitive
-            design.
+            <Strong>Full-Stack Engineer</Strong>, currently a Frontend Software
+            Engineer at <Strong>Citadel</Strong> building research tools for
+            investors. I have a background in crafting user-centric digital
+            experiences and a passion for accessible design. My mission is to
+            make technology accessible, and I thrive on the challenge of
+            blending cutting-edge technology with intuitive design.
           </Typography>
 
           <Grid container spacing={2} mt={2}>
