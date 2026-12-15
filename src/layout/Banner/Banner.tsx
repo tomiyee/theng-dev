@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Vector2D from './Vector2D.js';
 import Boid from './Boid.js';
-import { Typography, styled } from '@mui/material';
+import { Button, Stack, Typography, styled } from '@mui/material';
+import Pdf from '../../assets/tommy-heng-resume.pdf';
 
 /**
  * The interactive banner on the home page of the portfolio. It has the flocking simulator.
@@ -81,14 +82,55 @@ export default Banner;
 
 const BannerText = () => {
   return (
+    <Stack
+      alignItems="center"
+      spacing={3}
+      px={2}
+      sx={{ zIndex: 1, pointerEvents: 'none' }}
+    >
+      <BannerTitle />
+      <Typography
+        variant="h5"
+        component="p"
+        textAlign="center"
+        sx={{ opacity: 0.9, fontSize: { xs: '1.1rem', md: '1.5rem' } }}
+      >
+        Frontend Engineer with a UX focus · Building research tools at Citadel
+      </Typography>
+      <Stack direction="row" spacing={2} sx={{ pointerEvents: 'auto' }}>
+        <Button
+          href="/#projects"
+          variant="contained"
+          color="secondary"
+          size="large"
+          sx={{ borderRadius: '999px', textTransform: 'none', px: 3 }}
+        >
+          View my work
+        </Button>
+        <Button
+          href={Pdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outlined"
+          color="inherit"
+          size="large"
+          sx={{ borderRadius: '999px', textTransform: 'none', px: 3 }}
+        >
+          Resume
+        </Button>
+      </Stack>
+    </Stack>
+  );
+};
+
+const BannerTitle = () => {
+  return (
     <Typography
       variant="h1"
       textAlign="center"
       sx={{
-        zIndex: 1,
         fontWeight: 'bold',
         letterSpacing: '0.3rem',
-        pointerEvents: 'none',
       }}
     >
       Hey, I&apos;m{' '}

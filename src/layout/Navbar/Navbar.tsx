@@ -68,10 +68,28 @@ const Navbar: React.FC = () => {
 
             {!isMobile &&
               navbarLinks.map(([href, label]) => (
-                <Button href={href} key="label">
+                <Button href={href} key={label}>
                   <NavbarTypography>{label}</NavbarTypography>
                 </Button>
               ))}
+            {!isMobile && (
+              <Button
+                href={Pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outlined"
+                color="secondary"
+                sx={{
+                  borderRadius: '999px',
+                  border: 2,
+                  borderColor: 'secondary.light',
+                  px: 2.5,
+                  '&:hover': { border: 2, borderColor: 'common.white' },
+                }}
+              >
+                <NavbarTypography>Resume</NavbarTypography>
+              </Button>
+            )}
             {isMobile && (
               <>
                 <Box flex={1} />
@@ -135,6 +153,6 @@ const useScrollTop = (): number => {
 
 const NavbarTypography = styled(Typography)({
   color: 'white',
-  texTransform: 'uppercase',
+  textTransform: 'uppercase',
   fontWeight: 'bold',
 });
