@@ -1,5 +1,14 @@
 [
   {
+    "featured": true,
+    "title": "PlotArmor Wiki",
+    "desc": "A spoiler-safe wiki for books and TV series. Readers set the chapter they have reached, and all content is shown only up to that point.",
+    "date": "2026",
+    "image": "",
+    "tech": ["TypeScript", "Next.js", "PostgreSQL", "Drizzle ORM"],
+    "links": [["github", "https://github.com/tomiyee/plot-armor-wiki"]]
+  },
+  {
     "featured": false,
     "title": "Dynamic Infrared QR Display",
     "desc": "A compact, dynamic infrared LED array display integrated with sensors to display information while minimizing impact on aesthetic and form factor.",
