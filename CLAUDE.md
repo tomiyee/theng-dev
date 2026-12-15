@@ -33,7 +33,7 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 
 **Theming** — MUI `ThemeProvider` is set up in `App.tsx` using the theme defined in `src/theme/index.tsx`. All palette and typography customisation lives there.
 
-**Project data** — `src/assets/project-data.json` is the single source of truth for portfolio projects. Each entry has a `featured` boolean that controls whether it appears on the home page (`ProjectsSection`) vs. the full archive (`/projects`).
+**Project data** — `src/data/projects.ts` is the single source of truth for portfolio projects (typed `Project[]`). Entries with `featured: true` render as large cards on the home page (`ProjectsSection`); every entry appears on the `/projects` archive, sorted newest first by `year`. Link icons and labels come from `src/utils/links.tsx`. `ProjectCard` and its styled pieces live in `src/components/ProjectCard.tsx` and are shared by both views.
 
 **Styling** — MUI `sx` prop and `styled()` are used throughout. Prettier is configured for single quotes (`.prettierrc.json`). ESLint extends `eslint:recommended`, `plugin:react/recommended`, and `plugin:@typescript-eslint/recommended` with camelCase enforcement and no-param-reassign.
 

@@ -26,6 +26,7 @@ const navbarLinks = [
   ['/#about', 'About'],
   ['/#experience', 'Experience'],
   ['/#projects', 'Projects'],
+  ['/projects', 'All Projects'],
   // ['/#contact', 'Contact'],
 ] as const;
 
