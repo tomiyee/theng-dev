@@ -8,12 +8,13 @@ import {
   styled,
   useTheme,
 } from '@mui/material';
-import { YouTube } from '@mui/icons-material';
+import { GitHub, Language, YouTube } from '@mui/icons-material';
 import { ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
 import appInventorImage from '../../assets/projects/app-inventor.png';
 import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.png';
 import conservationXLabsImage from '../../assets/projects/conservation-x-labs.png';
+import plotArmorWikiImage from '../../assets/projects/plot-armor-wiki.png';
 
 interface FeaturedProject {
   title: string;
@@ -25,6 +26,26 @@ interface FeaturedProject {
 }
 
 const projects: FeaturedProject[] = [
+  {
+    title: 'PlotArmor Wiki',
+    label: 'Full-Stack · Side Project',
+    description:
+      'PlotArmor is a spoiler-safe wiki for books and TV series. Readers set the chapter they have reached, and every page, search result, and link shows the story only up to that point. I built it end-to-end, including chapter-versioned page content, inline citations, and an admin toolkit.',
+    image: plotArmorWikiImage,
+    tags: ['TypeScript', 'Next.js', 'PostgreSQL'],
+    links: [
+      {
+        label: 'Visit site',
+        href: 'https://plot-armor-wiki.vercel.app',
+        icon: <Language />,
+      },
+      {
+        label: 'View code',
+        href: 'https://github.com/tomiyee/plot-armor-wiki',
+        icon: <GitHub />,
+      },
+    ],
+  },
   {
     title: 'Tutor Intelligence Inc.',
     label: 'Robotics · UX Redesign',
@@ -65,7 +86,7 @@ const ProjectsSection: React.FC = () => {
       light
       eyebrow="Selected work"
       title="Projects"
-      subtitle="A few highlights from my work across robotics, education, and conservation technology."
+      subtitle="A few highlights from my work across web apps, robotics, education, and conservation technology."
       id="projects"
       componentProps={{ sx: { background: theme.palette.primary.dark } }}
     >
