@@ -11,19 +11,16 @@ const Banner: React.FC = () => {
   const mousePos = useRef<Vector2D | undefined>(undefined);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+  // Fall back to a typical desktop size when prerendering (no window on the server)
+  const width = typeof window === 'undefined' ? 1280 : window.innerWidth;
+  const height = typeof window === 'undefined' ? 800 : window.innerHeight;
   /** In units of boids per square pixel */
   const averageDensity = 2 / (100 * 100);
   const numBoids = width * height * averageDensity;
   const totalBoids = [];
   for (let i = 0; i < numBoids; i++) {
     totalBoids.push(
-      new Boid(
-        Math.random() * window.innerWidth,
-        Math.random() * window.innerHeight,
-        canvasRef,
-      ),
+      new Boid(Math.random() * width, Math.random() * height, canvasRef),
     );
   }
   const [boids] = useState<Boid[]>(totalBoids);
