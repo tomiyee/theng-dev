@@ -19,11 +19,12 @@ const AboutMeSection: FC = () => {
           </Typography>
           <Typography variant="body1" color={theme.palette.grey[200]}>
             I am a <strong>UX Designer</strong> and{' '}
-            <strong>Full-Stack Engineer</strong> with a backgrond in crafting
-            user-centric digital experiences and a passion for accessible
-            design. My mission is to make technology accessible, and I thrive on
-            the challenge of blending cutting-edge technology with intuitive
-            design.
+            <strong>Full-Stack Engineer</strong>, currently a Frontend Software
+            Engineer at <strong>Citadel</strong> building research tools for
+            investors. I have a background in crafting user-centric digital
+            experiences and a passion for accessible design. My mission is to
+            make technology accessible, and I thrive on the challenge of
+            blending cutting-edge technology with intuitive design.
           </Typography>
           <Typography variant="h3" py={2} color="white">
             My skills

@@ -1,0 +1,61 @@
+[
+  {
+    "role": "Frontend Software Engineer",
+    "company": "Citadel",
+    "location": "New York, NY",
+    "dates": "September 2024 - Present",
+    "highlights": [
+      [
+        "Research Platform",
+        "Built Research Home, a unified UI consolidating nine standalone apps for investors, increasing overall usage by 17% and weekly usage for three tools by 190% on average."
+      ],
+      [
+        "AI-Ready Notes",
+        "Built a Markdown editor that brings OneNote research, charts, and documents into one workspace accessible to AI agents, supporting migration of 900+ notebooks from 200+ investors."
+      ],
+      [
+        "Guidance Analysis",
+        "Built an app comparing company guidance with internal and consensus estimates, adding revision history and AI-generated summaries with source links."
+      ],
+      [
+        "Event Planning",
+        "Turned event management and calendar tools into an end-to-end corporate access planning workflow with dashboards and participation tracking."
+      ],
+      [
+        "Mobile App",
+        "Built an offline-capable React Native app giving traveling investors research and meeting notes."
+      ]
+    ],
+    "skills": ["React", "React Native", "TypeScript", "Java"]
+  },
+  {
+    "role": "Lead UI Engineer",
+    "company": "Tutor Intelligence",
+    "location": "Boston, MA",
+    "dates": "May 2022 - September 2024",
+    "highlights": [
+      [
+        "User-Centered Design",
+        "Ran multiple rounds of user testing for internal and customer-facing robot interfaces, refining designs through worst-case and typical-case scenarios."
+      ],
+      [
+        "Impact",
+        "Led the deployment of the startup's first product release at a manufacturing facility."
+      ]
+    ],
+    "skills": ["React", "TypeScript", "Vite", "Cypress", "gRPC", "AWS"]
+  },
+  {
+    "role": "Engineering Researcher",
+    "company": "MIT App Inventor",
+    "location": "Cambridge, MA and São Paulo, Brazil",
+    "dates": "September 2018 - December 2021",
+    "highlights": [
+      [
+        "Conversational AI Interface",
+        "Designed a conversational AI interface for MIT App Inventor, empowering students to build apps for Amazon Alexa and Google Home."
+      ]
+    ],
+    "skills": ["TensorFlow", "Node.js"]
+  }
+]
