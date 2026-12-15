@@ -50,11 +50,19 @@ const experiences: Experience[] = [
 
 const ExperienceSection: React.FC = () => (
   <HomePageSection
+    light
     eyebrow="Where I've worked"
     title="Experience"
     subtitle="Roles across finance, robotics, education, and conservation technology."
     id="experience"
-    componentProps={{ sx: { background: '#f4f5f9' } }}
+    componentProps={{
+      sx: (theme) => ({
+        background: `radial-gradient(circle at 85% 15%, ${alpha(
+          theme.palette.secondary.main,
+          0.14,
+        )} 0%, transparent 45%), ${theme.palette.primary.main}`,
+      }),
+    }}
   >
     <Stack spacing={{ xs: 2.5, md: 3 }} width="100%" maxWidth="960px">
       {experiences.map((exp) => (
@@ -84,14 +92,14 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
       <Box>
         <Typography
           variant="h5"
-          color="primary.main"
+          color="common.white"
           fontSize={{ xs: '1.2rem', md: '1.35rem' }}
         >
           {company}
         </Typography>
         <Typography
           variant="overline"
-          color="secondary.main"
+          color="secondary.light"
           fontWeight={700}
           letterSpacing="0.12em"
           lineHeight={1.5}
@@ -103,7 +111,7 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
       <Typography
         variant="body1"
         lineHeight={1.7}
-        sx={(theme) => ({ color: alpha(theme.palette.primary.main, 0.8) })}
+        sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.75) })}
       >
         {description}
       </Typography>
@@ -119,14 +127,13 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
 const CardRoot = styled(Stack)(({ theme }) => ({
   padding: theme.spacing(2.5),
   borderRadius: '16px',
-  background: theme.palette.common.white,
-  border: `1px solid ${alpha(theme.palette.primary.main, 0.08)}`,
-  borderLeft: `4px solid ${theme.palette.secondary.main}`,
-  boxShadow: `0 8px 24px ${alpha(theme.palette.primary.main, 0.06)}`,
-  transition: 'transform 0.25s, box-shadow 0.25s',
+  background: alpha(theme.palette.primary.dark, 0.55),
+  border: `1px solid ${alpha(theme.palette.common.white, 0.08)}`,
+  boxShadow: `0 20px 40px ${alpha(theme.palette.common.black, 0.2)}`,
+  transition: 'transform 0.25s, border-color 0.25s',
   '&:hover': {
     transform: 'translateY(-2px)',
-    boxShadow: `0 14px 32px ${alpha(theme.palette.primary.main, 0.12)}`,
+    borderColor: alpha(theme.palette.secondary.main, 0.5),
   },
   [theme.breakpoints.up('md')]: { padding: theme.spacing(3.5) },
 }));
@@ -137,14 +144,14 @@ const Logo = styled(Box)(({ theme }) => ({
   height: 96,
   borderRadius: '12px',
   overflow: 'hidden',
-  background: theme.palette.primary.main,
-  border: `1px solid ${alpha(theme.palette.primary.main, 0.1)}`,
+  background: theme.palette.primary.dark,
+  border: `1px solid ${alpha(theme.palette.common.white, 0.12)}`,
   [theme.breakpoints.down('sm')]: { width: 72, height: 72 },
 }));
 
 const TagChip = styled(Chip)(({ theme }) => ({
-  color: theme.palette.primary.main,
+  color: alpha(theme.palette.common.white, 0.9),
   fontWeight: 600,
-  background: alpha(theme.palette.secondary.main, 0.08),
-  border: `1px solid ${alpha(theme.palette.secondary.main, 0.2)}`,
+  background: alpha(theme.palette.common.white, 0.06),
+  border: `1px solid ${alpha(theme.palette.common.white, 0.15)}`,
 }));
