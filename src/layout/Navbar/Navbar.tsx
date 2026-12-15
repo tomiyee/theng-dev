@@ -24,6 +24,7 @@ import { Menu } from '@mui/icons-material';
 
 const navbarLinks = [
   ['/#about', 'About'],
+  ['/#experience', 'Experience'],
   ['/#projects', 'Projects'],
   // ['/#contact', 'Contact'],
 ] as const;
@@ -68,7 +69,7 @@ const Navbar: React.FC = () => {
 
             {!isMobile &&
               navbarLinks.map(([href, label]) => (
-                <Button href={href} key="label">
+                <Button href={href} key={label}>
                   <NavbarTypography>{label}</NavbarTypography>
                 </Button>
               ))}

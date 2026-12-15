@@ -8,14 +8,11 @@ import {
   styled,
   useTheme,
 } from '@mui/material';
-import { GitHub, Language, YouTube } from '@mui/icons-material';
+import { GitHub, Language } from '@mui/icons-material';
 import { ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
-import appInventorImage from '../../assets/projects/app-inventor.png';
-import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.png';
-import conservationXLabsImage from '../../assets/projects/conservation-x-labs.png';
-import citadelImage from '../../assets/projects/citadel.svg';
 import plotArmorWikiImage from '../../assets/projects/plot-armor-wiki.png';
+import fareShareImage from '../../assets/projects/fareshare.png';
 
 interface FeaturedProject {
   title: string;
@@ -28,16 +25,8 @@ interface FeaturedProject {
 
 const projects: FeaturedProject[] = [
   {
-    title: 'Citadel',
-    label: 'Finance · Research Platforms',
-    description:
-      'As a Frontend Software Engineer at Citadel, I build the research tools investors use every day. I built Research Home, a unified interface consolidating nine standalone apps, which increased overall usage by 17%. I also built a Markdown notes editor accessible to AI agents, a guidance analysis app with AI-generated summaries, and an offline-capable React Native app for investors on the road.',
-    image: citadelImage,
-    tags: ['React', 'React Native', 'TypeScript', 'AI Tooling'],
-  },
-  {
     title: 'PlotArmor Wiki',
-    label: 'Full-Stack · Side Project',
+    label: 'Full-Stack · Web App',
     description:
       'PlotArmor is a spoiler-safe wiki for books and TV series. Readers set the chapter they have reached, and every page, search result, and link shows the story only up to that point. I built it end-to-end, including chapter-versioned page content, inline citations, and an admin toolkit.',
     image: plotArmorWikiImage,
@@ -56,35 +45,24 @@ const projects: FeaturedProject[] = [
     ],
   },
   {
-    title: 'Tutor Intelligence Inc.',
-    label: 'Robotics · UX Redesign',
+    title: 'FareShare',
+    label: 'Full-Stack · Mobile App',
     description:
-      'At Tutor Intelligence, I led the conceptual redesign to improve the accessibility of modern robotics technology for small and medium-sized businesses. By leveraging computer vision technology, we can maximize flexibility and improve the availability of automation technologies.',
-    image: tutorIntelligenceImage,
-    tags: ['UX Design', 'Robotics', 'Computer Vision'],
-  },
-  {
-    title: 'MIT App Inventor',
-    label: 'Conversational AI · Education',
-    description:
-      'With MIT App Inventor, I designed and engineered a visual programming interface for building custom apps on conversational agents like Amazon Alexa. I also led workshops on AI and early language models for local middle and high-school students!',
-    image: appInventorImage,
-    tags: ['Visual Programming', 'Amazon Alexa', 'Workshops'],
+      'FareShare splits shared expenses between friends. Groups keep trips, flats, and dinners separate, expenses support custom splits, and balances are tracked per currency so settling up takes seconds. It pairs a Rust API with an Expo / React Native app and a React landing page.',
+    image: fareShareImage,
+    tags: ['Rust', 'Axum', 'PostgreSQL', 'React Native'],
     links: [
       {
-        label: 'Watch demo',
-        href: 'https://youtu.be/iXBDavQc29s?si=gLO9awtCWngQL1gq',
-        icon: <YouTube />,
+        label: 'Visit site',
+        href: 'https://fareshare.theng.dev',
+        icon: <Language />,
+      },
+      {
+        label: 'View code',
+        href: 'https://github.com/tomiyee/FareShare',
+        icon: <GitHub />,
       },
     ],
-  },
-  {
-    title: 'Conservation X. Labs',
-    label: 'Conservation Tech · ML Tooling',
-    description:
-      'At Conservation X. Labs, I developed and implemented the user interface for training and utilizing computer vision models for use in tracking the population of endangered species.',
-    image: conservationXLabsImage,
-    tags: ['Frontend', 'Computer Vision', 'ML Tooling'],
   },
 ];
 
@@ -93,9 +71,9 @@ const ProjectsSection: React.FC = () => {
   return (
     <HomePageSection
       light
-      eyebrow="Selected work"
+      eyebrow="Side projects"
       title="Projects"
-      subtitle="A few highlights from my work across finance, web apps, robotics, education, and conservation technology."
+      subtitle="Products I design, build, and ship on my own time."
       id="projects"
       componentProps={{ sx: { background: theme.palette.primary.dark } }}
     >
@@ -173,7 +151,7 @@ const ProjectCard: React.FC<{ project: FeaturedProject; reverse: boolean }> = ({
           ))}
         </Box>
         {links && (
-          <Box display="flex" gap={1.5} pt={1}>
+          <Box display="flex" flexWrap="wrap" gap={1.5} pt={1}>
             {links.map((link) => (
               <Button
                 key={link.href}
