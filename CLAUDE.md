@@ -35,6 +35,16 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 
 **Styling** — MUI `sx` prop and `styled()` are used throughout. Prettier is configured for single quotes (`.prettierrc.json`). ESLint extends `eslint:recommended`, `plugin:react/recommended`, and `plugin:@typescript-eslint/recommended` with camelCase enforcement and no-param-reassign.
 
+## Screenshots for PRs (Playwright)
+
+When attaching before/after screenshots of home-page sections:
+
+- **Neutralise the sticky navbar.** `.MuiAppBar-root` is `position: sticky` (`src/layout/Navbar/Navbar.css`). Element screenshots taller than the viewport are scrolled and stitched, so the bar gets painted mid-image. Pass `style: '.MuiAppBar-root { position: static !important; }'` to `locator.screenshot()`.
+- Target sections by id (`#about`, `#projects`) and capture desktop (1440×900) and mobile (390×844, `deviceScaleFactor: 2`). Use `animations: 'disabled'` and `waitUntil: 'networkidle'`.
+- For "before" shots, keep the dev server running and temporarily `git checkout origin/main -- <paths>` (Vite HMR reloads), capture, then `git checkout HEAD -- <paths>`.
+- Install Playwright in a scratch directory, not in this repo. Don't run `npm install` here: the repo uses `yarn.lock`. Running `npm install`, or `npm run style` on Windows, can produce a `package-lock.json` and line-ending-only diffs. Check `git status` before committing.
+- Host the images on an orphan `pr-assets/<branch>` branch and reference them through `raw.githubusercontent.com` URLs, so binaries stay out of `main`.
+
 ## Deployment
 
 Merge to `main`, then run `npm run deploy` from the `main` branch. This builds the site and publishes the `build/` directory to GitHub Pages at `theng.dev`. The deploy may take a few minutes to propagate.
