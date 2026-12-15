@@ -4,14 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
+This project uses pnpm (pinned via `packageManager`). Note `pnpm deploy` is a pnpm built-in — always use `pnpm run deploy`.
+
 ```bash
-npm run dev          # Start dev server with HMR
-npm run build        # Type-check with tsc, then bundle with Vite (output: build/)
-npm run lint         # ESLint on .ts/.tsx, zero warnings allowed
-npm run lint-fix     # ESLint with auto-fix
-npm run style        # Prettier write
-npm run style-check  # Prettier check (runs in pre-commit)
-npm run deploy       # Build and push to GitHub Pages via gh-pages
+pnpm dev          # Start dev server with HMR
+pnpm build        # Type-check with tsc, then bundle with Vite (output: build/)
+pnpm lint         # ESLint on .ts/.tsx, zero warnings allowed
+pnpm lint-fix     # ESLint with auto-fix
+pnpm style        # Prettier write
+pnpm style-check  # Prettier check (runs in pre-commit)
+pnpm run deploy   # Build and push to GitHub Pages via gh-pages
 ```
 
 Pre-commit hooks run `lint` and `style-check` automatically before every commit.
@@ -37,4 +39,4 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 
 ## Deployment
 
-Merge to `main`, then run `npm run deploy` from the `main` branch. This builds the site and publishes the `build/` directory to GitHub Pages at `theng.dev`. The deploy may take a few minutes to propagate.
+Merge to `main`, then run `pnpm run deploy` from the `main` branch. This builds the site and publishes the `build/` directory to GitHub Pages at `theng.dev`. The deploy may take a few minutes to propagate.

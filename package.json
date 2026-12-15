@@ -2,6 +2,7 @@
   "name": "theng-dev",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.34.10",
   "type": "module",
   "dependencies": {
     "@emotion/react": "^11.13.0",
@@ -30,7 +31,7 @@
     "start": "vite --open",
     "build": "tsc && vite build",
     "serve": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "pnpm run build",
     "deploy": "cd build && cp index.html 404.html && cd .. && gh-pages -d build"
   },
   "pre-commit": [
