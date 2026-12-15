@@ -12,12 +12,12 @@ Personal portfolio site built with React 19, TypeScript, and MUI, deployed to Gi
 ## Development
 
 ```bash
-yarn              # Install dependencies
-yarn dev          # Start dev server with HMR at localhost:5173
-yarn build        # Type-check with tsc, then bundle with Vite (output: build/)
-yarn lint         # ESLint on .ts/.tsx — zero warnings allowed
-yarn lint-fix     # ESLint with auto-fix
-yarn style        # Prettier write
+pnpm install      # Install dependencies
+pnpm dev         # Start dev server with HMR at localhost:5173
+pnpm build       # Type-check with tsc, then bundle with Vite (output: build/)
+pnpm lint         # ESLint on .ts/.tsx — zero warnings allowed
+pnpm lint-fix     # ESLint with auto-fix
+pnpm style        # Prettier write
 ```
 
 Pre-commit hooks run `lint` and `style-check` automatically before every commit.
@@ -25,7 +25,7 @@ Pre-commit hooks run `lint` and `style-check` automatically before every commit.
 ### Workflow
 
 1. Create a branch for the feature.
-2. Make scoped changes and verify with `npm run dev`.
+2. Make scoped changes and verify with `pnpm dev`.
 3. Open a PR with a brief description of the changes.
 4. Review, then squash and merge using semantic commit conventions.
 
@@ -49,7 +49,9 @@ src/
 Merge to `main`, then run:
 
 ```bash
-npm run deploy
+pnpm run deploy
 ```
 
 This builds the site and publishes `build/` to GitHub Pages. Changes may take a few minutes to propagate to [theng.dev](https://theng.dev).
+
+> **Note:** This project uses [pnpm](https://pnpm.io). Enable it with `corepack enable` (the version is pinned via `packageManager` in `package.json`). `pnpm deploy` is a built-in pnpm command, so always use `pnpm run deploy` to publish. pnpm also runs `pre`/`post` lifecycle scripts like `predeploy` only when invoked via `pnpm run`.

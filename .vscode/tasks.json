@@ -5,13 +5,13 @@
       "type": "shell",
       "group": "build",
       "label": "ESLint Check (custom)",
-      "command": "npm run lint-fix"
+      "command": "pnpm lint-fix"
     },
     {
       "type": "shell",
       "group": "build",
       "label": "Style Check (custom)",
-      "command": "npm run style"
+      "command": "pnpm style"
     }
   ]
 }
