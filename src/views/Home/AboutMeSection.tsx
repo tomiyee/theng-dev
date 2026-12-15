@@ -1,54 +1,142 @@
-import { Box, Chip, Grid, Typography, styled, useTheme } from '@mui/material';
+import {
+  Box,
+  Chip,
+  Grid,
+  Stack,
+  Typography,
+  alpha,
+  styled,
+} from '@mui/material';
+import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
+import DesignServicesIcon from '@mui/icons-material/DesignServices';
+import CodeIcon from '@mui/icons-material/Code';
 import profile from '../../assets/profile.jpg';
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
 
+const highlights: { icon: ReactNode; title: string; desc: string }[] = [
+  {
+    icon: <DesignServicesIcon />,
+    title: 'UX Design',
+    desc: 'User-centric interfaces, from research to polished prototypes.',
+  },
+  {
+    icon: <CodeIcon />,
+    title: 'Full-Stack Engineering',
+    desc: 'Shipping the product end to end, frontend through backend.',
+  },
+  {
+    icon: <AccessibilityNewIcon />,
+    title: 'Accessibility',
+    desc: 'Making technology approachable and inclusive for everyone.',
+  },
+];
+
+const skillGroups: { label: string; skills: string[] }[] = [
+  { label: 'Languages', skills: ['HTML', 'CSS', 'JavaScript', 'Python'] },
+  { label: 'Frameworks & Tools', skills: ['React.js', 'GitHub', 'Terminal'] },
+];
+
 const AboutMeSection: FC = () => {
-  const theme = useTheme();
   return (
     <HomePageSection
       light
+      eyebrow="Who I am"
       title="About Me"
       id="about"
-      componentProps={{ sx: { background: theme.palette.primary.main } }}
+      componentProps={{
+        sx: (theme) => ({
+          background: `radial-gradient(circle at 15% 20%, ${alpha(
+            theme.palette.secondary.main,
+            0.18,
+          )} 0%, transparent 45%), ${theme.palette.primary.main}`,
+        }),
+      }}
     >
-      <Grid container>
-        <Grid item xs={12} md={6}>
-          <Typography variant="h3" pb={2} color={theme.palette.grey[50]}>
-            Get to know me!
+      <Grid
+        container
+        spacing={{ xs: 5, md: 8 }}
+        alignItems="center"
+        justifyContent="center"
+      >
+        <Grid item xs={12} md={5} display="flex" justifyContent="center">
+          <Portrait />
+        </Grid>
+        <Grid item xs={12} md={7}>
+          <Typography
+            variant="h3"
+            color="common.white"
+            fontSize={{ xs: '1.8rem', md: '2.2rem' }}
+            pb={2}
+          >
+            Designing technology that{' '}
+            <Box component="span" color="secondary.light">
+              everyone
+            </Box>{' '}
+            can use.
           </Typography>
-          <Typography variant="body1" color={theme.palette.grey[200]}>
-            I am a <strong>UX Designer</strong> and{' '}
-            <strong>Full-Stack Engineer</strong>, currently a Frontend Software
-            Engineer at <strong>Citadel</strong> building research tools for
+          <Typography
+            variant="body1"
+            lineHeight={1.8}
+            sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.8) })}
+          >
+            I am a <Strong>UX Designer</Strong> and{' '}
+            <Strong>Full-Stack Engineer</Strong>, currently a Frontend Software
+            Engineer at <Strong>Citadel</Strong> building research tools for
             investors. I have a background in crafting user-centric digital
             experiences and a passion for accessible design. My mission is to
             make technology accessible, and I thrive on the challenge of
             blending cutting-edge technology with intuitive design.
           </Typography>
-          <Typography variant="h3" py={2} color="white">
-            My skills
-          </Typography>
 
-          <Box display="flex" flexWrap="wrap" gap={1}>
-            <StyledChip color="secondary" label="HTML" />
-            <StyledChip color="secondary" label="CSS" />
-            <StyledChip color="secondary" label="Javascript" />
-            <StyledChip color="secondary" label="React.js" />
-            <StyledChip color="secondary" label="GitHub" />
-            <StyledChip color="secondary" label="Terminal" />
-            <StyledChip color="secondary" label="Python" />
-          </Box>
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <Box
-            display="flex"
-            my={2}
-            justifyContent="center"
-            alignItems="center"
-          >
-            <Portrait />
-          </Box>
+          <Grid container spacing={2} mt={2}>
+            {highlights.map(({ icon, title, desc }) => (
+              <Grid item xs={12} sm={4} key={title}>
+                <HighlightCard>
+                  <Box color="secondary.light" mb={1} display="flex">
+                    {icon}
+                  </Box>
+                  <Typography
+                    color="common.white"
+                    fontWeight={700}
+                    fontSize="0.95rem"
+                  >
+                    {title}
+                  </Typography>
+                  <Typography
+                    fontSize="0.85rem"
+                    sx={(theme) => ({
+                      color: alpha(theme.palette.common.white, 0.65),
+                    })}
+                  >
+                    {desc}
+                  </Typography>
+                </HighlightCard>
+              </Grid>
+            ))}
+          </Grid>
+
+          <Stack spacing={2} mt={4}>
+            {skillGroups.map(({ label, skills }) => (
+              <Box key={label}>
+                <Typography
+                  variant="overline"
+                  fontWeight={700}
+                  letterSpacing="0.15em"
+                  sx={(theme) => ({
+                    color: alpha(theme.palette.common.white, 0.6),
+                  })}
+                >
+                  {label}
+                </Typography>
+                <Box display="flex" flexWrap="wrap" gap={1} mt={0.5}>
+                  {skills.map((skill) => (
+                    <SkillChip key={skill} label={skill} />
+                  ))}
+                </Box>
+              </Box>
+            ))}
+          </Stack>
         </Grid>
       </Grid>
     </HomePageSection>
@@ -56,48 +144,59 @@ const AboutMeSection: FC = () => {
 };
 export default AboutMeSection;
 
-const Portrait: FC = () => {
-  return (
-    <div className="profile-pic-section">
-      <PortraitContainer>
-        <PortraitImage src={profile} alt="it be me" />
-        <PortraitRing />
-      </PortraitContainer>
-    </div>
-  );
-};
+const Portrait: FC = () => (
+  <PortraitContainer>
+    <PortraitRing />
+    <PortraitImage src={profile} alt="Portrait of Tommy Heng" />
+  </PortraitContainer>
+);
 
-const PortraitContainer = styled('div')({
-  height: '250px',
-  width: '250px',
-  marginBottom: '20px',
-  marginRight: '20px',
-  position: 'relative',
-  boxSizing: 'border-box',
-  zIndex: '0',
-});
-
-const PortraitRing = styled('div')(({ theme }) => ({
-  width: '100%',
-  height: '100%',
-  position: 'absolute',
-  border: `4px solid ${theme.palette.secondary.main}`,
-  borderRadius: '5px',
-  top: '20px',
-  left: '20px',
-  zIndex: '-1',
-  boxSizing: 'border-box',
+const Strong = styled('strong')(({ theme }) => ({
+  color: theme.palette.common.white,
 }));
 
-const PortraitImage = styled('img')({
-  zIndex: '0',
-  borderRadius: '5px',
-  width: '100%',
-});
+const PortraitContainer = styled('div')(({ theme }) => ({
+  width: 'min(300px, 70vw)',
+  aspectRatio: '1 / 1',
+  position: 'relative',
+  marginRight: '20px',
+  marginBottom: '20px',
+  [theme.breakpoints.up('md')]: { width: '340px' },
+}));
 
-const StyledChip = styled(Chip)({
-  borderRadius: '4px',
-  padding: '0.7rem',
-  height: 'unset',
-  color: 'white',
-});
+const PortraitRing = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  inset: 0,
+  transform: 'translate(20px, 20px)',
+  border: `3px solid ${theme.palette.secondary.main}`,
+  borderRadius: '16px',
+}));
+
+const PortraitImage = styled('img')(({ theme }) => ({
+  position: 'relative',
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  borderRadius: '16px',
+  boxShadow: `0 20px 50px ${alpha(theme.palette.common.black, 0.45)}`,
+}));
+
+const HighlightCard = styled(Box)(({ theme }) => ({
+  height: '100%',
+  padding: theme.spacing(2),
+  borderRadius: '12px',
+  background: alpha(theme.palette.common.white, 0.05),
+  border: `1px solid ${alpha(theme.palette.common.white, 0.1)}`,
+  transition: 'border-color 0.2s, transform 0.2s',
+  '&:hover': {
+    borderColor: alpha(theme.palette.secondary.main, 0.7),
+    transform: 'translateY(-3px)',
+  },
+}));
+
+const SkillChip = styled(Chip)(({ theme }) => ({
+  color: theme.palette.common.white,
+  fontWeight: 600,
+  background: alpha(theme.palette.secondary.main, 0.18),
+  border: `1px solid ${alpha(theme.palette.secondary.main, 0.6)}`,
+}));

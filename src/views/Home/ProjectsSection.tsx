@@ -1,109 +1,205 @@
 import {
-  useTheme,
   Box,
   Button,
-  IconButton,
+  Chip,
   Stack,
   Typography,
+  alpha,
+  styled,
+  useTheme,
 } from '@mui/material';
+import { YouTube } from '@mui/icons-material';
+import { ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
-import { PropsWithChildren } from 'react';
 import appInventorImage from '../../assets/projects/app-inventor.png';
 import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.png';
 import conservationXLabsImage from '../../assets/projects/conservation-x-labs.png';
-import { YouTube } from '@mui/icons-material';
+
+interface FeaturedProject {
+  title: string;
+  label: string;
+  description: string;
+  image: string;
+  tags: string[];
+  links?: { label: string; href: string; icon: ReactNode }[];
+}
+
+const projects: FeaturedProject[] = [
+  {
+    title: 'Tutor Intelligence Inc.',
+    label: 'Robotics · UX Redesign',
+    description:
+      'At Tutor Intelligence, I led the conceptual redesign to improve the accessibility of modern robotics technology for small and medium-sized businesses. By leveraging computer vision technology, we can maximize flexibility and improve the availability of automation technologies.',
+    image: tutorIntelligenceImage,
+    tags: ['UX Design', 'Robotics', 'Computer Vision'],
+  },
+  {
+    title: 'MIT App Inventor',
+    label: 'Conversational AI · Education',
+    description:
+      'With MIT App Inventor, I designed and engineered a visual programming interface for building custom apps on conversational agents like Amazon Alexa. I also led workshops on AI and early language models for local middle and high-school students!',
+    image: appInventorImage,
+    tags: ['Visual Programming', 'Amazon Alexa', 'Workshops'],
+    links: [
+      {
+        label: 'Watch demo',
+        href: 'https://youtu.be/iXBDavQc29s?si=gLO9awtCWngQL1gq',
+        icon: <YouTube />,
+      },
+    ],
+  },
+  {
+    title: 'Conservation X. Labs',
+    label: 'Conservation Tech · ML Tooling',
+    description:
+      'At Conservation X. Labs, I developed and implemented the user interface for training and utilizing computer vision models for use in tracking the population of endangered species.',
+    image: conservationXLabsImage,
+    tags: ['Frontend', 'Computer Vision', 'ML Tooling'],
+  },
+];
 
 const ProjectsSection: React.FC = () => {
   const theme = useTheme();
   return (
     <HomePageSection
       light
+      eyebrow="Selected work"
       title="Projects"
-      subtitle="Here are some different projects I've worked on."
+      subtitle="A few highlights from my work across robotics, education, and conservation technology."
       id="projects"
       componentProps={{ sx: { background: theme.palette.primary.dark } }}
     >
-      <Stack spacing={3}>
-        <ProjectSummary imageSrc={tutorIntelligenceImage}>
-          <Typography variant="h5" color="secondary">
-            Tutor Intelligence Inc.
-          </Typography>
-          <Typography variant="body1" py={2} color="white">
-            At Tutor Intelligence, I led the conceptual redesign to improve the
-            accessibility of modern robotics technology for small and
-            medium-sized businesses. By leveraging computer vision technology,
-            we can maximize flexibility and improve the availability of
-            automation technologies.
-          </Typography>
-        </ProjectSummary>
-
-        <ProjectSummary imageSrc={appInventorImage}>
-          <Typography variant="h5" color="secondary">
-            MIT App Inventor
-            <IconButton
-              target="_blank"
-              href="https://youtu.be/iXBDavQc29s?si=gLO9awtCWngQL1gq"
-              color="secondary"
-            >
-              <YouTube />
-            </IconButton>
-          </Typography>
-          <Typography variant="body1" py={2} color="white">
-            With MIT App Inventor, I designed and engineered a visual
-            programming interface for building custom apps on conversational
-            agents like Amazon Alexa. I also led workshops on AI and early
-            language models for local middle and high-school students!
-          </Typography>
-        </ProjectSummary>
-
-        <ProjectSummary imageSrc={conservationXLabsImage}>
-          <Typography variant="h5" color="secondary">
-            Conservation X. Labs
-          </Typography>
-          <Typography variant="body1" py={2} color="white">
-            At Conservation X. Labs, I developed and implemented the user
-            interface for training and utilizing computer vision models for use
-            in tracking the population of endangered species.
-          </Typography>
-        </ProjectSummary>
+      <Stack spacing={{ xs: 4, md: 6 }} width="100%">
+        {projects.map((project, i) => (
+          <ProjectCard project={project} reverse={i % 2 === 1} key={i} />
+        ))}
       </Stack>
     </HomePageSection>
   );
 };
 export default ProjectsSection;
 
-type ProjectSummaryProps = PropsWithChildren<{
-  /** Link to the case study for this project. */
-  caseStudy?: string;
-  imageSrc: string;
-}>;
-
-const ProjectSummary: React.FC<ProjectSummaryProps> = ({
-  caseStudy,
-  imageSrc,
-  children,
+const ProjectCard: React.FC<{ project: FeaturedProject; reverse: boolean }> = ({
+  project,
+  reverse,
 }) => {
+  const { title, label, description, image, tags, links } = project;
   return (
-    <Stack direction={{ md: 'row' }} spacing={2} alignItems="center">
-      <Box flex={1}>
-        <img
-          src={imageSrc}
-          width="100%"
-          style={{
-            maxWidth: '500px',
-            border: '1px solid black',
-            borderRadius: '6px',
-          }}
-        />
+    <CardRoot
+      direction={{ xs: 'column', md: reverse ? 'row-reverse' : 'row' }}
+      spacing={{ xs: 3, md: 5 }}
+      alignItems="center"
+    >
+      <Box flex={1.1} width="100%">
+        <BrowserFrame>
+          <Box display="flex" gap="6px" px={1.5} py={1}>
+            <Dot />
+            <Dot />
+            <Dot />
+          </Box>
+          <Box
+            component="img"
+            src={image}
+            alt={`${title} screenshot`}
+            loading="lazy"
+            display="block"
+            width="100%"
+            sx={{
+              aspectRatio: '16 / 10',
+              objectFit: 'cover',
+              objectPosition: 'top',
+            }}
+          />
+        </BrowserFrame>
       </Box>
-      <Stack flex={1}>
-        <Box>{children}</Box>
-        {caseStudy !== undefined && (
-          <Button variant="contained" href={caseStudy}>
-            Case Study
-          </Button>
+      <Stack flex={1} spacing={2} width="100%">
+        <Typography
+          variant="overline"
+          color="secondary.light"
+          fontWeight={700}
+          letterSpacing="0.15em"
+          lineHeight={1.4}
+        >
+          {label}
+        </Typography>
+        <Typography
+          variant="h4"
+          color="common.white"
+          fontSize={{ xs: '1.5rem', md: '1.9rem' }}
+          mt="0 !important"
+        >
+          {title}
+        </Typography>
+        <Typography
+          variant="body1"
+          lineHeight={1.75}
+          sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.75) })}
+        >
+          {description}
+        </Typography>
+        <Box display="flex" flexWrap="wrap" gap={1}>
+          {tags.map((tag) => (
+            <TagChip key={tag} label={tag} size="small" />
+          ))}
+        </Box>
+        {links && (
+          <Box display="flex" gap={1.5} pt={1}>
+            {links.map((link) => (
+              <Button
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="contained"
+                color="secondary"
+                startIcon={link.icon}
+                sx={{ borderRadius: '999px', textTransform: 'none', px: 2.5 }}
+              >
+                {link.label}
+              </Button>
+            ))}
+          </Box>
         )}
       </Stack>
-    </Stack>
+    </CardRoot>
   );
 };
+
+const CardRoot = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2.5),
+  borderRadius: '20px',
+  background: `linear-gradient(145deg, ${alpha(
+    theme.palette.primary.main,
+    0.9,
+  )}, ${alpha(theme.palette.primary.main, 0.4)})`,
+  border: `1px solid ${alpha(theme.palette.common.white, 0.08)}`,
+  boxShadow: `0 20px 40px ${alpha(theme.palette.common.black, 0.25)}`,
+  transition: 'transform 0.25s, border-color 0.25s',
+  '&:hover': {
+    transform: 'translateY(-4px)',
+    borderColor: alpha(theme.palette.secondary.main, 0.5),
+  },
+  [theme.breakpoints.up('md')]: { padding: theme.spacing(4) },
+}));
+
+const BrowserFrame = styled(Box)(({ theme }) => ({
+  borderRadius: '12px',
+  overflow: 'hidden',
+  background: theme.palette.primary.dark,
+  border: `1px solid ${alpha(theme.palette.common.white, 0.12)}`,
+  boxShadow: `0 12px 30px ${alpha(theme.palette.common.black, 0.4)}`,
+}));
+
+const Dot = styled('span')(({ theme }) => ({
+  width: 10,
+  height: 10,
+  borderRadius: '50%',
+  background: alpha(theme.palette.common.white, 0.25),
+}));
+
+const TagChip = styled(Chip)(({ theme }) => ({
+  color: alpha(theme.palette.common.white, 0.9),
+  fontWeight: 600,
+  background: alpha(theme.palette.common.white, 0.06),
+  border: `1px solid ${alpha(theme.palette.common.white, 0.15)}`,
+}));
