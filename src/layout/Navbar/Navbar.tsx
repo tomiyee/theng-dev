@@ -24,7 +24,6 @@ import { Menu } from '@mui/icons-material';
 
 const navbarLinks = [
   ['/#about', 'About'],
-  ['/#experience', 'Experience'],
   ['/#projects', 'Projects'],
   // ['/#contact', 'Contact'],
 ] as const;

@@ -14,6 +14,7 @@ import HomePageSection from './HomePageSection';
 import appInventorImage from '../../assets/projects/app-inventor.png';
 import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.png';
 import conservationXLabsImage from '../../assets/projects/conservation-x-labs.png';
+import citadelImage from '../../assets/projects/citadel.svg';
 
 interface FeaturedProject {
   title: string;
@@ -25,6 +26,14 @@ interface FeaturedProject {
 }
 
 const projects: FeaturedProject[] = [
+  {
+    title: 'Citadel',
+    label: 'Finance · Research Platforms',
+    description:
+      'As a Frontend Software Engineer at Citadel, I build the research tools investors use every day. I built Research Home, a unified interface consolidating nine standalone apps, which increased overall usage by 17%. I also built a Markdown notes editor accessible to AI agents, a guidance analysis app with AI-generated summaries, and an offline-capable React Native app for investors on the road.',
+    image: citadelImage,
+    tags: ['React', 'React Native', 'TypeScript', 'AI Tooling'],
+  },
   {
     title: 'Tutor Intelligence Inc.',
     label: 'Robotics · UX Redesign',
@@ -65,7 +74,7 @@ const ProjectsSection: React.FC = () => {
       light
       eyebrow="Selected work"
       title="Projects"
-      subtitle="A few highlights from my work across robotics, education, and conservation technology."
+      subtitle="A few highlights from my work across finance, robotics, education, and conservation technology."
       id="projects"
       componentProps={{ sx: { background: theme.palette.primary.dark } }}
     >

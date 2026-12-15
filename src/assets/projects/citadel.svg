@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of a city skyline beneath financial charts">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1730"/>
+      <stop offset="0.6" stop-color="#16294f"/>
+      <stop offset="1" stop-color="#1f3a6b"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d9bff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3d9bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22355e"/>
+      <stop offset="1" stop-color="#101d38"/>
+    </linearGradient>
+    <pattern id="windows" width="28" height="36" patternUnits="userSpaceOnUse">
+      <rect x="8" y="10" width="10" height="14" fill="#ffd27a" opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- grid -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="2">
+    <path d="M0 150H1600M0 270H1600M0 390H1600M0 510H1600"/>
+    <path d="M200 80V600M400 80V600M600 80V600M800 80V600M1000 80V600M1200 80V600M1400 80V600"/>
+  </g>
+
+  <!-- candlesticks -->
+  <g stroke-width="4">
+    <g stroke="#4fd1a5" fill="#4fd1a5">
+      <line x1="140" y1="430" x2="140" y2="540"/><rect x="126" y="455" width="28" height="60" rx="3"/>
+      <line x1="300" y1="380" x2="300" y2="500"/><rect x="286" y="400" width="28" height="75" rx="3"/>
+      <line x1="620" y1="330" x2="620" y2="440"/><rect x="606" y="350" width="28" height="65" rx="3"/>
+      <line x1="940" y1="250" x2="940" y2="380"/><rect x="926" y="270" width="28" height="80" rx="3"/>
+      <line x1="1260" y1="180" x2="1260" y2="300"/><rect x="1246" y="195" width="28" height="80" rx="3"/>
+      <line x1="1420" y1="140" x2="1420" y2="260"/><rect x="1406" y="155" width="28" height="75" rx="3"/>
+    </g>
+    <g stroke="#ff7a8a" fill="#ff7a8a">
+      <line x1="460" y1="400" x2="460" y2="500"/><rect x="446" y="420" width="28" height="55" rx="3"/>
+      <line x1="780" y1="320" x2="780" y2="430"/><rect x="766" y="335" width="28" height="70" rx="3"/>
+      <line x1="1100" y1="240" x2="1100" y2="350"/><rect x="1086" y="255" width="28" height="65" rx="3"/>
+    </g>
+  </g>
+
+  <!-- trend line with area -->
+  <path d="M0 560 L160 500 L320 470 L480 480 L640 400 L800 410 L960 320 L1120 330 L1280 240 L1440 190 L1600 150 L1600 620 L0 620 Z" fill="url(#area)"/>
+  <path d="M0 560 L160 500 L320 470 L480 480 L640 400 L800 410 L960 320 L1120 330 L1280 240 L1440 190 L1600 150" fill="none" stroke="#3d9bff" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="1440" cy="190" r="12" fill="#ffffff"/>
+  <circle cx="1440" cy="190" r="24" fill="#3d9bff" opacity="0.3"/>
+
+  <!-- skyline -->
+  <g fill="url(#bldg)">
+    <rect x="0" y="760" width="120" height="240"/>
+    <rect x="110" y="700" width="90" height="300"/>
+    <rect x="190" y="800" width="110" height="200"/>
+    <rect x="290" y="640" width="100" height="360"/>
+    <rect x="380" y="730" width="130" height="270"/>
+    <rect x="500" y="580" width="90" height="420"/>
+    <polygon points="545,500 560,580 530,580"/>
+    <rect x="580" y="690" width="120" height="310"/>
+    <rect x="690" y="760" width="100" height="240"/>
+    <rect x="780" y="610" width="110" height="390"/>
+    <rect x="880" y="720" width="140" height="280"/>
+    <rect x="1010" y="540" width="100" height="460"/>
+    <polygon points="1060,440 1075,540 1045,540"/>
+    <rect x="1100" y="680" width="120" height="320"/>
+    <rect x="1210" y="780" width="110" height="220"/>
+    <rect x="1310" y="650" width="100" height="350"/>
+    <rect x="1400" y="740" width="120" height="260"/>
+    <rect x="1510" y="690" width="90" height="310"/>
+  </g>
+  <g fill="url(#windows)">
+    <rect x="290" y="660" width="100" height="340"/>
+    <rect x="500" y="600" width="90" height="400"/>
+    <rect x="780" y="630" width="110" height="370"/>
+    <rect x="1010" y="560" width="100" height="440"/>
+    <rect x="1310" y="670" width="100" height="330"/>
+  </g>
+</svg>
