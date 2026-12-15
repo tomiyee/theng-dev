@@ -1,5 +1,6 @@
 import {
   Box,
+  Button,
   Chip,
   Grid,
   Stack,
@@ -10,20 +11,23 @@ import {
 import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
 import DesignServicesIcon from '@mui/icons-material/DesignServices';
 import CodeIcon from '@mui/icons-material/Code';
+import EmailIcon from '@mui/icons-material/Email';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import { EMAIL, LINKEDIN_URL } from '../../utils/contact';
 import profile from '../../assets/profile.jpg';
 import { FC, ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
 
 const highlights: { icon: ReactNode; title: string; desc: string }[] = [
   {
-    icon: <DesignServicesIcon />,
-    title: 'UX Design',
-    desc: 'User-centric interfaces, from research to polished prototypes.',
+    icon: <CodeIcon />,
+    title: 'Frontend Engineering',
+    desc: 'Production React and TypeScript apps, from web to mobile.',
   },
   {
-    icon: <CodeIcon />,
-    title: 'Full-Stack Engineering',
-    desc: 'Shipping the product end to end, frontend through backend.',
+    icon: <DesignServicesIcon />,
+    title: 'UX Focus',
+    desc: 'User-centric interfaces, from research to polished prototypes.',
   },
   {
     icon: <AccessibilityNewIcon />,
@@ -33,8 +37,14 @@ const highlights: { icon: ReactNode; title: string; desc: string }[] = [
 ];
 
 const skillGroups: { label: string; skills: string[] }[] = [
-  { label: 'Languages', skills: ['HTML', 'CSS', 'JavaScript', 'Python'] },
-  { label: 'Frameworks & Tools', skills: ['React.js', 'GitHub', 'Terminal'] },
+  {
+    label: 'Languages',
+    skills: ['TypeScript', 'JavaScript', 'Python', 'HTML', 'CSS'],
+  },
+  {
+    label: 'Frameworks & Tools',
+    skills: ['React', 'React Native', 'Node.js', 'Material UI', 'Vite', 'Git'],
+  },
 ];
 
 const AboutMeSection: FC = () => {
@@ -80,13 +90,13 @@ const AboutMeSection: FC = () => {
             lineHeight={1.8}
             sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.8) })}
           >
-            I am a <Strong>UX Designer</Strong> and{' '}
-            <Strong>Full-Stack Engineer</Strong>, currently a Frontend Software
-            Engineer at <Strong>Citadel</Strong> building research tools for
-            investors. I have a background in crafting user-centric digital
-            experiences and a passion for accessible design. My mission is to
-            make technology accessible, and I thrive on the challenge of
-            blending cutting-edge technology with intuitive design.
+            I am a <Strong>Frontend Engineer</Strong> with a{' '}
+            <Strong>UX focus</Strong>, currently at <Strong>Citadel</Strong>{' '}
+            building research tools for investors. I have a background in
+            crafting user-centric digital experiences and a passion for
+            accessible design. My mission is to make technology accessible, and
+            I thrive on the challenge of blending cutting-edge technology with
+            intuitive design.
           </Typography>
 
           <Grid container spacing={2} mt={2}>
@@ -137,6 +147,34 @@ const AboutMeSection: FC = () => {
               </Box>
             ))}
           </Stack>
+
+          <Box display="flex" flexWrap="wrap" gap={1.5} mt={4}>
+            <Button
+              href={`mailto:${EMAIL}`}
+              variant="contained"
+              color="secondary"
+              startIcon={<EmailIcon />}
+              sx={{ borderRadius: '999px', textTransform: 'none', px: 2.5 }}
+            >
+              {EMAIL}
+            </Button>
+            <Button
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outlined"
+              color="inherit"
+              startIcon={<LinkedInIcon />}
+              sx={{
+                color: 'common.white',
+                borderRadius: '999px',
+                textTransform: 'none',
+                px: 2.5,
+              }}
+            >
+              LinkedIn
+            </Button>
+          </Box>
         </Grid>
       </Grid>
     </HomePageSection>
