@@ -37,7 +37,7 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 
 **Project data** — `src/assets/project-data.json` is the single source of truth for portfolio projects. Each entry has a `featured` boolean that controls whether it appears on the home page (`ProjectsSection`) vs. the full archive (`/projects`).
 
-**Assets** — The resume is served unhashed at `/resume.pdf` from `public/resume.pdf`; link to that path, don't import it. Images in `src/assets/` are WebP, sized to about 2× their display size (portrait 700px, logos 192px, screenshots 1200px wide).
+**Assets** — The resume is served unhashed at `/resume.pdf` from `public/resume.pdf`; link to that path, don't import it. Images in `src/assets/` are WebP, sized to about 2× their display size (portrait 700px, project and experience screenshots 1200px wide, keeping their aspect ratio).
 
 **Styling** — MUI `sx` prop and `styled()` are used throughout. Prettier is configured for single quotes (`.prettierrc.json`). ESLint extends `eslint:recommended`, `plugin:react/recommended`, and `plugin:@typescript-eslint/recommended` with camelCase enforcement and no-param-reassign.
 
