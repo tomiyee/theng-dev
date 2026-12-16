@@ -1,15 +1,15 @@
 import { Box, Chip, Stack, Typography, alpha, styled } from '@mui/material';
 import HomePageSection from './HomePageSection';
-import appInventorImage from '../../assets/projects/app-inventor.webp';
-import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.webp';
-import conservationXLabsImage from '../../assets/projects/conservation-x-labs.webp';
-import citadelImage from '../../assets/projects/citadel.svg';
+import appInventorLogo from '../../assets/logos/app-inventor.svg';
+import tutorIntelligenceLogo from '../../assets/logos/tutor-intelligence.webp';
+import conservationXLabsLogo from '../../assets/logos/conservation-x-labs.svg';
+import citadelLogo from '../../assets/logos/citadel.svg';
 
 interface Experience {
   company: string;
   focus: string;
   description: string;
-  image: string;
+  logo: string;
   tags: string[];
 }
 
@@ -19,7 +19,7 @@ const experiences: Experience[] = [
     focus: 'Frontend Software Engineer · Research Platforms',
     description:
       'I build the research tools investors use every day. I built Research Home, a unified interface consolidating nine standalone apps, which increased overall usage by 17%. I also built a Markdown notes editor accessible to AI agents, a guidance analysis app with AI-generated summaries, and an offline-capable React Native app for investors on the road.',
-    image: citadelImage,
+    logo: citadelLogo,
     tags: ['React', 'React Native', 'TypeScript', 'AI Tooling'],
   },
   {
@@ -27,7 +27,7 @@ const experiences: Experience[] = [
     focus: 'Robotics · UX Redesign',
     description:
       'I led the conceptual redesign to improve the accessibility of modern robotics technology for small and medium-sized businesses. By leveraging computer vision technology, we can maximize flexibility and improve the availability of automation technologies.',
-    image: tutorIntelligenceImage,
+    logo: tutorIntelligenceLogo,
     tags: ['UX Design', 'Robotics', 'Computer Vision'],
   },
   {
@@ -35,7 +35,7 @@ const experiences: Experience[] = [
     focus: 'Conversational AI · Education',
     description:
       'I designed and engineered a visual programming interface for building custom apps on conversational agents like Amazon Alexa. I also led workshops on AI and early language models for local middle and high-school students!',
-    image: appInventorImage,
+    logo: appInventorLogo,
     tags: ['Visual Programming', 'Amazon Alexa', 'Workshops'],
   },
   {
@@ -43,7 +43,7 @@ const experiences: Experience[] = [
     focus: 'Conservation Tech · ML Tooling',
     description:
       'I developed and implemented the user interface for training and utilizing computer vision models for use in tracking the population of endangered species.',
-    image: conservationXLabsImage,
+    logo: conservationXLabsLogo,
     tags: ['Frontend', 'Computer Vision', 'ML Tooling'],
   },
 ];
@@ -74,18 +74,18 @@ const ExperienceSection: React.FC = () => (
 export default ExperienceSection;
 
 const ExperienceCard: React.FC<{ experience: Experience }> = ({
-  experience: { company, focus, description, image, tags },
+  experience: { company, focus, description, logo, tags },
 }) => (
   <CardRoot direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 2, sm: 3 }}>
     <Logo>
       <Box
         component="img"
-        src={image}
+        src={logo}
         alt={`${company} logo`}
         loading="lazy"
         width="100%"
         height="100%"
-        sx={{ objectFit: 'cover' }}
+        sx={{ objectFit: 'contain' }}
       />
     </Logo>
     <Stack spacing={1.25} flex={1} minWidth={0}>
@@ -144,7 +144,9 @@ const Logo = styled(Box)(({ theme }) => ({
   height: 96,
   borderRadius: '12px',
   overflow: 'hidden',
-  background: theme.palette.primary.dark,
+  padding: theme.spacing(1.5),
+  boxSizing: 'border-box',
+  background: theme.palette.common.white,
   border: `1px solid ${alpha(theme.palette.common.white, 0.12)}`,
   [theme.breakpoints.down('sm')]: { width: 72, height: 72 },
 }));

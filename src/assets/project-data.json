@@ -1,5 +1,41 @@
 [
   {
+    "featured": false,
+    "title": "Citadel",
+    "desc": "Frontend Software Engineer on Research Platforms. Built Research Home, a unified interface consolidating nine standalone apps (+17% usage), a Markdown notes editor accessible to AI agents, a guidance analysis app with AI summaries, and an offline-capable React Native app.",
+    "date": "",
+    "image": "citadel.svg",
+    "tech": ["React", "React Native", "TypeScript", "AI Tooling"],
+    "links": []
+  },
+  {
+    "featured": false,
+    "title": "Tutor Intelligence Inc.",
+    "desc": "Led the conceptual UX redesign making robotics automation more accessible to small and medium-sized businesses, leveraging computer vision for flexibility.",
+    "date": "",
+    "image": "tutor-intelligence.webp",
+    "tech": ["UX Design", "Robotics", "Computer Vision"],
+    "links": []
+  },
+  {
+    "featured": false,
+    "title": "MIT App Inventor",
+    "desc": "Designed and engineered a visual programming interface for building apps on conversational agents like Amazon Alexa, and led AI workshops for middle and high-school students.",
+    "date": "",
+    "image": "app-inventor.webp",
+    "tech": ["Visual Programming", "Amazon Alexa", "Workshops"],
+    "links": []
+  },
+  {
+    "featured": false,
+    "title": "Conservation X. Labs",
+    "desc": "Developed the user interface for training and using computer vision models to track populations of endangered species.",
+    "date": "",
+    "image": "conservation-x-labs.webp",
+    "tech": ["Frontend", "Computer Vision", "ML Tooling"],
+    "links": []
+  },
+  {
     "featured": true,
     "title": "PlotArmor Wiki",
     "desc": "A spoiler-safe wiki for books and TV series. Readers set the chapter they have reached, and all content is shown only up to that point.",

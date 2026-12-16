@@ -8,6 +8,7 @@ import {
   CardActions,
   CardContent,
   CardHeader,
+  CardMedia,
   IconButton,
   Link,
   Typography,
@@ -15,6 +16,13 @@ import {
 import DynamicGrid from '../../components/DynamicGrid';
 
 type ProjectData = (typeof projects)[0];
+
+const projectImages = import.meta.glob<string>(
+  '../../assets/projects/*.{webp,svg}',
+  { eager: true, import: 'default' },
+);
+const imageFor = (file: string) =>
+  file ? projectImages[`../../assets/projects/${file}`] : undefined;
 
 enum LinkType {
   EXTERNAL = 'external',
@@ -33,11 +41,24 @@ interface ArchiveItemProps {
 }
 
 const ArchiveItem: React.FC<ArchiveItemProps> = ({ projectData }) => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { title, desc, date, tech, links } = projectData;
+  const { title, desc, image, links } = projectData;
+  const imageSrc = imageFor(image);
 
   return (
     <Card sx={{ flex: 1, minWidth: 300 }}>
+      {imageSrc && (
+        <CardMedia
+          component="img"
+          image={imageSrc}
+          alt={`${title} screenshot`}
+          loading="lazy"
+          sx={{
+            aspectRatio: '3 / 2',
+            objectFit: 'cover',
+            objectPosition: 'top',
+          }}
+        />
+      )}
       <CardHeader title={<Typography>{title}</Typography>} />
       <CardContent>
         <Typography>{desc}</Typography>
