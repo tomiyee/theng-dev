@@ -35,7 +35,9 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 
 **Prerendering / SEO** — `pnpm build` also runs an SSR build of `src/entry-server.tsx` (renders `<App>` with `StaticRouter` and extracts Emotion CSS) and `scripts/prerender.js`, which writes real HTML for `/` and `/projects` into `build/` via the `<!--app-head-->`/`<!--app-html-->` placeholders in `index.html`. The client still mounts with `createRoot` (no hydration), so code running during render must guard `window` (`typeof window === 'undefined'`). OG/Twitter meta lives in `index.html`; the preview image `public/og-image.png` is generated from `scripts/og-image.html`. Add new routes to `public/sitemap.xml` and the prerender route list.
 
-**Project data** — `src/assets/project-data.json` is the single source of truth for portfolio projects. Each entry has a `featured` boolean that controls whether it appears on the home page (`ProjectsSection`) vs. the full archive (`/projects`).
+**Project data** — `src/data/projects.ts` is the single source of truth for portfolio projects (typed `Project[]`). Entries with `featured: true` render as large cards on the home page (`ProjectsSection`); every entry appears on the `/projects` archive, sorted newest first by `year`. Link icons and labels come from `src/utils/links.tsx`. `ProjectCard` and its styled pieces live in `src/components/ProjectCard.tsx` and are shared by both views.
+
+**Assets** — The resume is served unhashed at `/resume.pdf` from `public/resume.pdf`; link to that path, don't import it. Images in `src/assets/` are WebP, sized to about 2× their display size (portrait 700px, project and experience screenshots in `src/assets/projects/` 1200px wide at their own aspect ratio; company logos in `src/assets/logos/` are SVG or 192px square).
 
 **Styling** — MUI `sx` prop and `styled()` are used throughout. Prettier is configured for single quotes (`.prettierrc.json`). ESLint extends `eslint:recommended`, `plugin:react/recommended`, and `plugin:@typescript-eslint/recommended` with camelCase enforcement and no-param-reassign.
 
