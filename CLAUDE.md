@@ -33,6 +33,8 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 
 **Theming** — MUI `ThemeProvider` is set up in `App.tsx` using the theme defined in `src/theme/index.tsx`. All palette and typography customisation lives there.
 
+**Prerendering / SEO** — `pnpm build` also runs an SSR build of `src/entry-server.tsx` (renders `<App>` with `StaticRouter` and extracts Emotion CSS) and `scripts/prerender.js`, which writes real HTML for `/` and `/projects` into `build/` via the `<!--app-head-->`/`<!--app-html-->` placeholders in `index.html`. The client still mounts with `createRoot` (no hydration), so code running during render must guard `window` (`typeof window === 'undefined'`). OG/Twitter meta lives in `index.html`; the preview image `public/og-image.png` is generated from `scripts/og-image.html`. Add new routes to `public/sitemap.xml` and the prerender route list.
+
 **Project data** — `src/assets/project-data.json` is the single source of truth for portfolio projects. Each entry has a `featured` boolean that controls whether it appears on the home page (`ProjectsSection`) vs. the full archive (`/projects`).
 
 **Styling** — MUI `sx` prop and `styled()` are used throughout. Prettier is configured for single quotes (`.prettierrc.json`). ESLint extends `eslint:recommended`, `plugin:react/recommended`, and `plugin:@typescript-eslint/recommended` with camelCase enforcement and no-param-reassign.

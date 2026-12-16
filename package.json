@@ -5,7 +5,9 @@
   "packageManager": "pnpm@10.34.10",
   "type": "module",
   "dependencies": {
+    "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.13.0",
+    "@emotion/server": "^11.11.0",
     "@emotion/styled": "^11.13.0",
     "@mui/icons-material": "^5.18.0",
     "@mui/material": "^5.18.0",
@@ -29,7 +31,7 @@
     "style-check": "prettier --check .",
     "dev": "vite",
     "start": "vite --open",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir build-ssr && node scripts/prerender.js",
     "serve": "vite preview",
     "predeploy": "pnpm run build",
     "deploy": "cd build && cp index.html 404.html && cd .. && gh-pages -d build"
@@ -57,12 +59,12 @@
     ]
   },
   "devDependencies": {
+    "@eslint/js": "^9.0.0",
     "@types/lodash": "^4.14.198",
     "@types/node": "^20.5.7",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/react-vertical-timeline-component": "^3.3.3",
-    "@eslint/js": "^9.0.0",
     "@typescript-eslint/eslint-plugin": "^8.58.2",
     "@typescript-eslint/parser": "^8.58.2",
     "@vitejs/plugin-react": "^4.0.4",
