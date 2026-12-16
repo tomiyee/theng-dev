@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import Vector2D from './Vector2D.js';
 import Boid, { FLOCK_RADIUS } from './Boid.js';
 import { Button, Stack, Typography, styled } from '@mui/material';
-import Pdf from '../../assets/tommy-heng-resume.pdf';
 
 /** In units of boids per square CSS pixel */
 const AVERAGE_DENSITY = 2 / (100 * 100);
@@ -232,7 +231,7 @@ const BannerText = () => {
           View my work
         </Button>
         <Button
-          href={Pdf}
+          href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           variant="outlined"

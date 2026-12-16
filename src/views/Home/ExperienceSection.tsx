@@ -1,9 +1,9 @@
 import { Box, Chip, Stack, Typography, alpha, styled } from '@mui/material';
 import HomePageSection from './HomePageSection';
-import appInventorImage from '../../assets/projects/app-inventor.png';
-import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.png';
-import conservationXLabsImage from '../../assets/projects/conservation-x-labs.png';
-import citadelImage from '../../assets/projects/citadel.svg';
+import appInventorLogo from '../../assets/logos/app-inventor.svg';
+import tutorIntelligenceLogo from '../../assets/logos/tutor-intelligence.webp';
+import conservationXLabsLogo from '../../assets/logos/conservation-x-labs.svg';
+import citadelLogo from '../../assets/logos/citadel.svg';
 
 type EmploymentType = 'Full-time' | 'Internship' | 'Research';
 
@@ -19,7 +19,7 @@ interface Experience {
   description: string;
   /** A measurable outcome, taken from the resume. */
   impact: string;
-  image: string;
+  logo: string;
   tags: string[];
 }
 
@@ -35,7 +35,7 @@ const experiences: Experience[] = [
       'I build the research tools investors use every day: Research Home, a unified interface consolidating nine standalone apps; a Markdown notes editor accessible to AI agents; a guidance analysis app with AI-generated summaries; and an offline-capable React Native app for investors on the road.',
     impact:
       'Research Home raised overall usage by 17% and weekly usage of three tools by 190% on average; the notes editor supported migrating 900+ notebooks from 200+ investors.',
-    image: citadelImage,
+    logo: citadelLogo,
     tags: ['React', 'React Native', 'TypeScript', 'AI Tooling'],
   },
   {
@@ -49,7 +49,7 @@ const experiences: Experience[] = [
       'I led the design of internal and customer-facing robot interfaces, running rounds of user testing and weekly design reviews with the graphic design and sales teams to make robotics accessible to small and medium-sized businesses.',
     impact:
       "Led the deployment of the startup's first product release at a manufacturing facility.",
-    image: tutorIntelligenceImage,
+    logo: tutorIntelligenceLogo,
     tags: ['React', 'TypeScript', 'UX Design', 'Robotics'],
   },
   {
@@ -63,7 +63,7 @@ const experiences: Experience[] = [
       'I developed user interfaces for training and using computer vision models that track populations of endangered species.',
     impact:
       'Let conservation organizations bring AI and computer vision models onto their sentinel cameras.',
-    image: conservationXLabsImage,
+    logo: conservationXLabsLogo,
     tags: ['Frontend', 'Computer Vision', 'ML Tooling'],
   },
   {
@@ -77,7 +77,7 @@ const experiences: Experience[] = [
       'I designed and engineered a visual programming interface for building apps on conversational agents like Amazon Alexa and Google Home, and presented it at the 10th Annual MIT App Inventor Summit.',
     impact:
       'Led week-long workshops twice a semester for 20+ local high school students on computational thinking and conversational AI.',
-    image: appInventorImage,
+    logo: appInventorLogo,
     tags: ['Visual Programming', 'Amazon Alexa', 'Workshops'],
   },
 ];
@@ -152,7 +152,7 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
     focus,
     description,
     impact,
-    image,
+    logo,
     tags,
   },
 }) => (
@@ -160,12 +160,12 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
     <Logo>
       <Box
         component="img"
-        src={image}
+        src={logo}
         alt={`${company} logo`}
         loading="lazy"
         width="100%"
         height="100%"
-        sx={{ objectFit: 'cover' }}
+        sx={{ objectFit: 'contain' }}
       />
     </Logo>
     <Stack spacing={1.25} flex={1} minWidth={0}>
@@ -238,7 +238,9 @@ const Logo = styled(Box)(({ theme }) => ({
   height: 96,
   borderRadius: '12px',
   overflow: 'hidden',
-  background: theme.palette.primary.dark,
+  padding: theme.spacing(1.5),
+  boxSizing: 'border-box',
+  background: theme.palette.common.white,
   border: `1px solid ${alpha(theme.palette.common.white, 0.12)}`,
   [theme.breakpoints.down('sm')]: { width: 72, height: 72 },
 }));
