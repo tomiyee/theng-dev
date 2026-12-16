@@ -128,3 +128,5 @@ yarn-error.log*
 
 # Personal Claude things
 .claude/
+# Prerender SSR bundle
+build-ssr

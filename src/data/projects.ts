@@ -1,9 +1,12 @@
 import { LinkType } from '../utils/links';
-import plotArmorWikiImage from '../assets/projects/plot-armor-wiki.png';
-import fareShareImage from '../assets/projects/fareshare.png';
+import plotArmorWikiImage from '../assets/projects/plot-armor-wiki.webp';
+import fareShareImage from '../assets/projects/fareshare.webp';
 import infraredQrImage from '../assets/projects/infrared-qr-display.webp';
 import mitConversationalAiImage from '../assets/projects/mit-conversational-ai.webp';
 import projectVeritasImage from '../assets/projects/project-veritas.webp';
+import citadelImage from '../assets/projects/citadel.svg';
+import tutorIntelligenceImage from '../assets/projects/tutor-intelligence.webp';
+import conservationXLabsImage from '../assets/projects/conservation-x-labs.webp';
 import minecraftBeepsImage from '../assets/projects/minecraft-beeps-in-pain.webp';
 
 export interface ProjectLink {
@@ -64,6 +67,42 @@ export const projects: Project[] = [
   },
   {
     featured: false,
+    title: 'Citadel',
+    label: 'Experience · Research Platforms',
+    description:
+      'Frontend Software Engineer, Research Platforms. Built Research Home, a unified interface consolidating nine standalone apps (+17% overall usage), a Markdown notes editor accessible to AI agents, a guidance analysis app with AI summaries, and an offline-capable React Native app.',
+    image: citadelImage,
+    date: 'Sep 2024 – Present',
+    year: 2026,
+    tags: ['React', 'React Native', 'TypeScript', 'AI Tooling'],
+    links: [],
+  },
+  {
+    featured: false,
+    title: 'Tutor Intelligence',
+    label: 'Experience · Robotics UI',
+    description:
+      'Lead UI Engineer. Led the design of internal and customer-facing robot interfaces through user testing and weekly design reviews, and led the deployment of the first product release at a manufacturing facility.',
+    image: tutorIntelligenceImage,
+    date: 'May 2022 – Sep 2024',
+    year: 2024,
+    tags: ['UX Design', 'Robotics', 'Computer Vision'],
+    links: [],
+  },
+  {
+    featured: false,
+    title: 'Conservation X Labs',
+    label: 'Experience · Internship',
+    description:
+      'Frontend Software Engineer Intern. Developed user interfaces for training and using computer vision models that track populations of endangered species.',
+    image: conservationXLabsImage,
+    date: 'Jan 2022',
+    year: 2022,
+    tags: ['Frontend', 'Computer Vision', 'ML Tooling'],
+    links: [],
+  },
+  {
+    featured: false,
     title: 'Dynamic Infrared QR Display',
     label: 'Hardware · Embedded',
     description:
@@ -76,14 +115,21 @@ export const projects: Project[] = [
   },
   {
     featured: false,
-    title: 'MIT Conversational AI Interface',
-    label: 'Research · Web App',
+    title: 'MIT App Inventor',
+    label: 'Research · Visual Programming',
     description:
-      'A visual programming interface for conversational agents like Amazon Alexa.',
+      'Engineering Researcher. Designed and engineered a visual programming interface for building apps on conversational agents like Amazon Alexa and Google Home, and led workshops for 20+ high school students on conversational AI.',
     image: mitConversationalAiImage,
-    date: 'Fall 2018 - Fall 2021',
+    date: 'Sep 2018 – Dec 2021',
     year: 2021,
-    tags: ['GWT', 'AWS', 'Node.js'],
+    tags: [
+      'Visual Programming',
+      'Amazon Alexa',
+      'Workshops',
+      'GWT',
+      'AWS',
+      'Node.js',
+    ],
     links: [{ type: LinkType.YOUTUBE, href: 'https://youtu.be/_D8v3H71074' }],
   },
   {
