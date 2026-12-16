@@ -39,7 +39,7 @@ src/
 │   └── MainLayout   # Navbar + Footer shell shared by all pages
 ├── routes/          # React Router config — HomeRoute and MainRoutes
 ├── theme/           # MUI ThemeProvider palette and typography
-└── pages/           # Home, Projects, Foundry, and 404
+└── pages/           # Home, Projects, and 404
 ```
 
 **Project data** — `src/assets/project-data.json` controls what appears on the site. Set `featured: true` for items shown on the home page; all entries appear on `/projects`.
