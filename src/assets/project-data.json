@@ -32,8 +32,15 @@
     "desc": "Engineering Researcher. Designed and engineered a visual programming interface for building apps on conversational agents like Amazon Alexa and Google Home, and led workshops for 20+ high school students on conversational AI.",
     "date": "Sep 2018 – Dec 2021",
     "image": "app-inventor.webp",
-    "tech": ["Visual Programming", "Amazon Alexa", "Workshops"],
-    "links": []
+    "tech": [
+      "Visual Programming",
+      "Amazon Alexa",
+      "Workshops",
+      "GWT",
+      "AWS",
+      "Node.js"
+    ],
+    "links": [["youtube", "https://youtu.be/_D8v3H71074"]]
   },
   {
     "featured": true,
@@ -52,15 +59,6 @@
     "image": "",
     "tech": ["Electrical Engineering", "Computer Vision", "Sensor"],
     "links": [["youtube", "https://youtu.be/ckIjf2aLymU"]]
-  },
-  {
-    "featured": true,
-    "title": "MIT Conversational AI Interface",
-    "desc": "A visual programming interace for conversational agents like Amazon Alexa. A video demonstration is linked above.",
-    "date": "Fall 2018 - Fall 2021",
-    "image": "",
-    "tech": ["GWT", "AWS", "Node.js"],
-    "links": [["youtube", "https://youtu.be/_D8v3H71074"]]
   },
   {
     "featured": true,
