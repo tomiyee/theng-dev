@@ -10,4 +10,10 @@ export default defineConfig({
     outDir: 'build',
   },
   plugins: [react()],
+  // Bundle dependencies into the prerender (SSR) build so CJS/ESM interop
+  // matches the client bundle. React and Emotion stay external so the
+  // server renderer and style extraction share a single instance.
+  ssr: {
+    noExternal: /^(?!react$|react-dom|react\/|@emotion\/)/,
+  },
 });

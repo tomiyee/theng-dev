@@ -6,8 +6,12 @@ import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default [
-  { ignores: ['build/**', 'dist/**'] },
+  { ignores: ['build/**', 'build-ssr/**', 'dist/**'] },
   js.configs.recommended,
+  {
+    files: ['scripts/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
