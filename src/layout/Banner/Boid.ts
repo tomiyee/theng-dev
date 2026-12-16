@@ -2,7 +2,7 @@ import Vector2D from './Vector2D';
 import _ from 'lodash';
 
 /** pixels */
-const FLOCK_RADIUS = 40;
+export const FLOCK_RADIUS = 40;
 const ALIGNMENT_FACTOR = 0.2;
 const COHESION_FACTOR = 0.04;
 const REPULSION_FACTOR = 1.8;
@@ -33,20 +33,29 @@ class Boid {
   private pos: Vector2D;
   private vel: Vector2D;
   private acc: Vector2D;
-  private canvasRef: React.RefObject<HTMLCanvasElement | null>;
 
-  constructor(
-    x: number,
-    y: number,
-    canvasRef: React.RefObject<HTMLCanvasElement | null>,
-  ) {
-    this.canvasRef = canvasRef;
+  constructor(x: number, y: number) {
     this.pos = new Vector2D(x, y);
     const angle = _.random(0, 2 * Math.PI);
     this.vel = new Vector2D(Math.cos(angle), Math.sin(angle));
     this.acc = new Vector2D(0, 0);
   }
 
+  get x() {
+    return this.pos.x;
+  }
+
+  get y() {
+    return this.pos.y;
+  }
+
+  /** Wraps the boid back inside the given bounds, e.g. after a resize. */
+  wrapInto(width: number, height: number) {
+    this.pos.x = ((this.pos.x % width) + width) % width;
+    this.pos.y = ((this.pos.y % height) + height) % height;
+  }
+
+  /** Filters candidate neighbours (from a spatial grid) down to the local flock. */
   localFlock(boids: Boid[]): Boid[] {
     return boids.filter((boid) => {
       if (boid === this) return false;
@@ -100,16 +109,10 @@ class Boid {
     return repulsionForce.setMax(3).scale(REPULSION_FACTOR);
   }
 
-  draw(
-    canvas: HTMLCanvasElement,
-    ctx: CanvasRenderingContext2D,
-    mousePosRef: React.MutableRefObject<Vector2D | undefined>,
-    color?: string,
-  ) {
+  draw(ctx: CanvasRenderingContext2D, mousePos?: Vector2D, color?: string) {
     const angle = Math.atan2(this.vel.y, this.vel.x);
     const backAngle = Math.PI / 5;
     ctx.fillStyle = `rgba(${color ?? BOID_COLOR},${MIN_ALPHA})`;
-    const mousePos = mousePosRef.current;
     if (mousePos !== undefined) {
       const squareDist =
         (this.pos.x - mousePos.x) ** 2 + (this.pos.y - mousePos.y) ** 2;
@@ -136,18 +139,22 @@ class Boid {
     ctx.fill();
   }
 
+  /**
+   * @param candidates nearby boids (a superset of the local flock)
+   * @param width,height simulation bounds in CSS pixels
+   */
   update(
-    boids: Boid[],
-    mousePosRef: React.MutableRefObject<Vector2D | undefined>,
+    candidates: Boid[],
+    mousePos: Vector2D | undefined,
+    width: number,
+    height: number,
   ) {
-    const width = this.canvasRef.current?.width ?? 900;
-    const height = this.canvasRef.current?.height ?? 600;
-    const flock = this.localFlock(boids);
+    const flock = this.localFlock(candidates);
     this.acc.scale(0);
 
     const forceAlign = this.align(flock);
     const forceCohesion = this.cohesion(flock);
-    const forceRepulsion = this.repulsion(flock, mousePosRef.current);
+    const forceRepulsion = this.repulsion(flock, mousePos);
     this.acc.add(forceAlign, true);
     this.acc.add(forceCohesion, true);
     this.acc.add(forceRepulsion, true);
