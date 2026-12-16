@@ -25,7 +25,7 @@ This is a single-page React portfolio site built with Vite + TypeScript. There a
 **Routing** — `src/routes/index.tsx` composes two route configs via `useRoutes`:
 
 - `HomeRoute` — renders `<Banner>` above `<MainLayout>` with `<Home>` as the child. The Banner is only shown on `/`.
-- `MainRoutes` — shares `<MainLayout>` (Navbar + Outlet + Footer) for `/projects`, `/foundry`, and the 404 fallback.
+- `MainRoutes` — shares `<MainLayout>` (Navbar + Outlet + Footer) for `/projects` and the 404 fallback.
 
 **Layout** — `src/layout/MainLayout.tsx` wraps every page with `<Navbar>` and `<Footer>`. The home page is special: it prepends the full-viewport `<Banner>` before `MainLayout`, so the Banner sits outside the Navbar/Footer shell.
 
