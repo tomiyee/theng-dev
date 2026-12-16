@@ -26,6 +26,7 @@ const navbarLinks = [
   ['/#about', 'About'],
   ['/#experience', 'Experience'],
   ['/#projects', 'Projects'],
+  ['/projects', 'All Projects'],
 ] as const;
 
 /**
@@ -51,14 +52,23 @@ const Navbar: React.FC = () => {
   // After navigating to a hash (e.g. from /projects to /#about), scroll to it.
   useEffect(() => {
     if (location.hash) scrollToHash(location.hash);
+    else if (typeof window !== 'undefined') window.scrollTo(0, 0);
   }, [location.pathname, location.hash, location.key]);
 
-  /** Client-side navigation to a `/#section` link, with smooth scrolling. */
+  /**
+   * Client-side navigation: `/#section` links scroll smoothly to the section,
+   * plain routes (e.g. `/projects`) navigate and start at the top.
+   */
   const onSectionClick =
     (href: string) => (event: React.MouseEvent<HTMLElement>) => {
       event.preventDefault();
       setDrawerOpen(false);
-      const hash = href.slice(href.indexOf('#'));
+      const hashIndex = href.indexOf('#');
+      if (hashIndex < 0) {
+        navigate(href);
+        return;
+      }
+      const hash = href.slice(hashIndex);
       if (isHomePage && location.hash === hash) scrollToHash(hash);
       else navigate(href);
     };
