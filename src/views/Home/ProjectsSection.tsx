@@ -9,12 +9,11 @@ const ProjectsSection: React.FC = () => {
   const theme = useTheme();
   return (
     <HomePageSection
-      light
       eyebrow="Side projects"
       title="Projects"
       subtitle="Products I design, build, and ship on my own time."
       id="projects"
-      componentProps={{ sx: { background: theme.palette.primary.dark } }}
+      componentProps={{ sx: { background: theme.palette.background.paper } }}
     >
       <Stack spacing={{ xs: 4, md: 6 }} width="100%">
         {featuredProjects.map((project, i) => (
@@ -38,8 +37,8 @@ const ProjectsSection: React.FC = () => {
             px: 3,
             border: 2,
             borderColor: 'secondary.light',
-            color: 'common.white',
-            '&:hover': { border: 2, borderColor: 'common.white' },
+            color: 'text.primary',
+            '&:hover': { border: 2, borderColor: 'text.primary' },
           }}
         >
           See all projects

@@ -50,7 +50,7 @@ const ImagePlaceholder: React.FC<{ title: string }> = ({ title }) => (
       fontWeight={800}
       fontSize="3rem"
       letterSpacing="0.05em"
-      sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.35) })}
+      sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.35) })}
     >
       {initials(title)}
     </Typography>
@@ -80,7 +80,7 @@ const ArchiveItem: React.FC<{ project: Project }> = ({ project }) => {
       <Typography
         variant="h5"
         component="h3"
-        color="common.white"
+        color="text.primary"
         mt="0 !important"
       >
         {title}
@@ -89,7 +89,7 @@ const ArchiveItem: React.FC<{ project: Project }> = ({ project }) => {
         variant="body2"
         lineHeight={1.7}
         flex={1}
-        sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.75) })}
+        sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.75) })}
       >
         {description}
       </Typography>
@@ -118,9 +118,8 @@ const ArchiveItem: React.FC<{ project: Project }> = ({ project }) => {
 const Archives = () => {
   const theme = useTheme();
   return (
-    <Box component="main" sx={{ background: theme.palette.primary.dark }}>
+    <Box component="main" sx={{ background: theme.palette.background.default }}>
       <HomePageSection
-        light
         eyebrow="Archive"
         title="All Projects"
         subtitle="Everything I have built, newest first."

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import Vector2D from './Vector2D.js';
 import Boid, { FLOCK_RADIUS } from './Boid.js';
-import { Button, Stack, Typography, styled } from '@mui/material';
+import { Button, Stack, Typography, styled, useTheme } from '@mui/material';
 
 /** In units of boids per square CSS pixel */
 const AVERAGE_DENSITY = 2 / (100 * 100);
@@ -62,6 +62,16 @@ const neighbourCandidates = (
 const Banner: React.FC = () => {
   const mousePos = useRef<Vector2D | undefined>(undefined);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { banner } = useTheme().palette;
+  const colors = useRef(banner);
+  /** Repaints the current frame; set once the canvas is ready. */
+  const redraw = useRef<() => void>(() => undefined);
+
+  // Follow colour-mode changes without restarting the simulation.
+  useEffect(() => {
+    colors.current = banner;
+    redraw.current();
+  }, [banner]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -74,6 +84,7 @@ const Banner: React.FC = () => {
     let cols = 1;
     let rows = 1;
     let gradient: CanvasGradient | undefined;
+    let gradientFor: typeof colors.current | undefined;
     const boids: Boid[] = [];
 
     const resize = () => {
@@ -86,9 +97,7 @@ const Banner: React.FC = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cols = Math.max(1, Math.ceil(width / FLOCK_RADIUS));
       rows = Math.max(1, Math.ceil(height / FLOCK_RADIUS));
-      gradient = ctx.createLinearGradient(0, 0, 0, height);
-      gradient.addColorStop(0, 'hsl(204, 98%, 20%)');
-      gradient.addColorStop(0.5, 'hsl(233, 21%, 25%)');
+      gradientFor = undefined;
 
       const target = targetBoidCount(width, height);
       while (boids.length < target) boids.push(createBoid(width, height));
@@ -97,10 +106,18 @@ const Banner: React.FC = () => {
     };
 
     const draw = () => {
-      if (gradient !== undefined) ctx.fillStyle = gradient;
+      const palette = colors.current;
+      if (gradient === undefined || gradientFor !== palette) {
+        gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, palette.top);
+        gradient.addColorStop(0.5, palette.bottom);
+        gradientFor = palette;
+      }
+      ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
-      boids.forEach((boid) => boid.draw(ctx, mousePos.current));
+      boids.forEach((boid) => boid.draw(ctx, mousePos.current, palette.boid));
     };
+    redraw.current = draw;
 
     const step = () => {
       const grid = buildGrid(boids, cols, rows);
@@ -163,6 +180,7 @@ const Banner: React.FC = () => {
     reducedMotion.addEventListener('change', sync);
 
     return () => {
+      redraw.current = () => undefined;
       stop();
       clearTimeout(resizeTimer);
       observer.disconnect();
@@ -257,7 +275,7 @@ const BannerTitle = () => {
       }}
     >
       Hey, I&apos;m{' '}
-      <Typography variant="h1" component="span" color="secondary.light">
+      <Typography variant="h1" component="span" color="secondary.main">
         Tommy Heng
       </Typography>
     </Typography>
@@ -282,6 +300,6 @@ const BannerSection = styled('div')(({ theme }) => ({
   height: 'calc(100vh)',
   margin: 0,
   padding: 0,
-  backgroundColor: theme.palette.primary.main,
-  color: 'white',
+  backgroundColor: theme.palette.background.default,
+  color: theme.palette.text.primary,
 }));

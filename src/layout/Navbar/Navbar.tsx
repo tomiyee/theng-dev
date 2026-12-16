@@ -20,6 +20,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import useWindowSize from '../../hooks/useWindowSize';
 import useIsMobile from '../../hooks/useIsMobile';
 import { Menu } from '@mui/icons-material';
+import ColorModeToggle from '../../theme/ColorModeToggle';
+import { useColorMode } from '../../theme/ColorMode';
 
 const homeLink = ['/#banner', 'Home'] as const;
 const navbarLinks = [
@@ -37,6 +39,7 @@ const navbarLinks = [
  */
 const Navbar: React.FC = () => {
   const theme = useTheme();
+  const { mode } = useColorMode();
   const location = useLocation();
   const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
@@ -78,7 +81,10 @@ const Navbar: React.FC = () => {
   return (
     <Box flexGrow={1}>
       <AppBar
-        sx={{ background: `rgba(50, 53, 77, ${alpha})` }}
+        sx={{
+          background: alpha ? theme.palette.background.default : 'transparent',
+          color: theme.palette.text.primary,
+        }}
         elevation={alpha}
       >
         <Toolbar
@@ -89,13 +95,22 @@ const Navbar: React.FC = () => {
             gap: 4,
           }}
         >
-          <Button href={homeLink[0]} onClick={onSectionClick(homeLink[0])}>
+          <Button
+            color="inherit"
+            href={homeLink[0]}
+            onClick={onSectionClick(homeLink[0])}
+          >
             <NavbarTypography>{homeLink[1]}</NavbarTypography>
           </Button>
 
           {!isMobile &&
             navbarLinks.map(([href, label]) => (
-              <Button href={href} key={label} onClick={onSectionClick(href)}>
+              <Button
+                color="inherit"
+                href={href}
+                key={label}
+                onClick={onSectionClick(href)}
+              >
                 <NavbarTypography>{label}</NavbarTypography>
               </Button>
             ))}
@@ -109,35 +124,38 @@ const Navbar: React.FC = () => {
               sx={{
                 borderRadius: '999px',
                 border: 2,
-                borderColor: 'secondary.light',
+                borderColor: 'secondary.main',
                 px: 2.5,
-                '&:hover': { border: 2, borderColor: 'common.white' },
+                '&:hover': { border: 2, borderColor: 'text.primary' },
               }}
             >
               <NavbarTypography>Resume</NavbarTypography>
             </Button>
           )}
+          {!isMobile && <ColorModeToggle />}
           {isMobile && (
             <>
               <Box flex={1} />
+              <ColorModeToggle />
               <IconButton
                 aria-label="Open menu"
+                color="inherit"
                 onClick={() => setDrawerOpen((old) => !old)}
               >
-                <Typography color="white">
-                  <Menu />
-                </Typography>
+                <Menu />
               </IconButton>
             </>
           )}
         </Toolbar>
       </AppBar>
       <Drawer anchor="top" open={isMobile && drawerOpen} onClose={closeDrawer}>
-        <List sx={{ background: theme.palette.primary.main }}>
+        <List sx={{ background: theme.palette.background.default }}>
           {[homeLink, ...navbarLinks].map(([href, label]) => (
             <Link href={href} onClick={onSectionClick(href)} key={label}>
               <ListItem>
-                <ListItemText primaryTypographyProps={{ color: 'white' }}>
+                <ListItemText
+                  primaryTypographyProps={{ color: 'text.primary' }}
+                >
                   {label}
                 </ListItemText>
               </ListItem>
@@ -145,11 +163,17 @@ const Navbar: React.FC = () => {
           ))}
           <Link href="/resume.pdf" target="_blank" onClick={closeDrawer}>
             <ListItem>
-              <ListItemText primaryTypographyProps={{ color: 'white' }}>
+              <ListItemText primaryTypographyProps={{ color: 'text.primary' }}>
                 Resume
               </ListItemText>
             </ListItem>
           </Link>
+          <ListItem>
+            <ListItemText primaryTypographyProps={{ color: 'text.primary' }}>
+              {mode === 'dark' ? 'Dark' : 'Light'} mode
+            </ListItemText>
+            <ColorModeToggle edge="end" />
+          </ListItem>
         </List>
       </Drawer>
     </Box>
@@ -169,7 +193,7 @@ const scrollToHash = (hash: string) => {
 };
 
 const NavbarTypography = styled(Typography)({
-  color: 'white',
+  color: 'inherit',
   textTransform: 'uppercase',
   fontWeight: 'bold',
 });

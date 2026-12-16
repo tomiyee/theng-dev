@@ -37,7 +37,7 @@ const Footer: FC = () => {
 
         <Typography>
           TOMMY HENG{' '}
-          <Typography component="span" color="secondary.light">
+          <Typography component="span" color="secondary.main">
             ©2026
           </Typography>
         </Typography>
@@ -49,8 +49,8 @@ const Footer: FC = () => {
 export default Footer;
 
 const StyledFooter = styled(BottomNavigation)(({ theme }) => ({
-  background: theme.palette.primary.main,
-  color: theme.palette.grey[50],
+  background: theme.palette.background.default,
+  color: theme.palette.text.primary,
   height: '120px',
   display: 'flex',
   justifyContent: 'center',
@@ -60,8 +60,10 @@ const StyledFooter = styled(BottomNavigation)(({ theme }) => ({
 const StyledIconButton = styled(IconButton)(({ theme }) => ({
   transition: 'background-color 0.2s 0s',
   borderRadius: '0.5rem',
-  background: theme.palette.secondary.light,
+  background: theme.palette.secondary.main,
+  color: theme.palette.secondary.contrastText,
   '&:hover': {
-    background: theme.palette.error.main,
+    background: theme.palette.text.primary,
+    color: theme.palette.background.default,
   },
 })) as typeof IconButton;
