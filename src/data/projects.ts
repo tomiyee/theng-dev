@@ -1,6 +1,10 @@
 import { LinkType } from '../utils/links';
 import plotArmorWikiImage from '../assets/projects/plot-armor-wiki.png';
 import fareShareImage from '../assets/projects/fareshare.png';
+import infraredQrImage from '../assets/projects/infrared-qr-display.webp';
+import mitConversationalAiImage from '../assets/projects/mit-conversational-ai.webp';
+import projectVeritasImage from '../assets/projects/project-veritas.webp';
+import minecraftBeepsImage from '../assets/projects/minecraft-beeps-in-pain.webp';
 
 export interface ProjectLink {
   type: LinkType;
@@ -64,6 +68,7 @@ export const projects: Project[] = [
     label: 'Hardware · Embedded',
     description:
       'A compact, dynamic infrared LED array display integrated with sensors to display information while minimizing impact on aesthetic and form factor.',
+    image: infraredQrImage,
     date: 'Fall 2021',
     year: 2021,
     tags: ['Electrical Engineering', 'Computer Vision', 'Sensor'],
@@ -75,6 +80,7 @@ export const projects: Project[] = [
     label: 'Research · Web App',
     description:
       'A visual programming interface for conversational agents like Amazon Alexa.',
+    image: mitConversationalAiImage,
     date: 'Fall 2018 - Fall 2021',
     year: 2021,
     tags: ['GWT', 'AWS', 'Node.js'],
@@ -86,6 +92,7 @@ export const projects: Project[] = [
     label: 'Full-Stack · Web App',
     description:
       'A web application for public accountability of police brutality. Users submit reports and provide details on a map UI.',
+    image: projectVeritasImage,
     date: 'Fall 2021',
     year: 2021,
     tags: ['Vue.js', 'Node.js', 'MongoDB', 'RESTful API', 'Vuetify'],
@@ -129,6 +136,7 @@ export const projects: Project[] = [
     label: 'Hardware · Integration',
     description:
       'An integration between a Minecraft Server and ESP32 - Speaker device that alerts the user whenever their character is taking damage.',
+    image: minecraftBeepsImage,
     date: 'Summer 2020',
     year: 2020,
     tags: ['Java', 'Node.js', 'Minecraft', 'Raspberry Pi', 'ESP32'],
