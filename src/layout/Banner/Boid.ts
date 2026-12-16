@@ -1,5 +1,4 @@
 import Vector2D from './Vector2D';
-import _ from 'lodash';
 
 /** pixels */
 export const FLOCK_RADIUS = 40;
@@ -36,7 +35,7 @@ class Boid {
 
   constructor(x: number, y: number) {
     this.pos = new Vector2D(x, y);
-    const angle = _.random(0, 2 * Math.PI);
+    const angle = Math.random() * 2 * Math.PI;
     this.vel = new Vector2D(Math.cos(angle), Math.sin(angle));
     this.acc = new Vector2D(0, 0);
   }

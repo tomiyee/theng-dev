@@ -41,7 +41,7 @@ interface ArchiveItemProps {
 }
 
 const ArchiveItem: React.FC<ArchiveItemProps> = ({ projectData }) => {
-  const { title, desc, image, links } = projectData;
+  const { title, desc, date, image, links } = projectData;
   const imageSrc = imageFor(image);
 
   return (
@@ -59,7 +59,7 @@ const ArchiveItem: React.FC<ArchiveItemProps> = ({ projectData }) => {
           }}
         />
       )}
-      <CardHeader title={<Typography>{title}</Typography>} />
+      <CardHeader title={<Typography>{title}</Typography>} subheader={date} />
       <CardContent>
         <Typography>{desc}</Typography>
       </CardContent>
