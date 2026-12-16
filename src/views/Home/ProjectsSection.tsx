@@ -11,8 +11,8 @@ import {
 import { GitHub, Language } from '@mui/icons-material';
 import { ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
-import plotArmorWikiImage from '../../assets/projects/plot-armor-wiki.png';
-import fareShareImage from '../../assets/projects/fareshare.png';
+import plotArmorWikiImage from '../../assets/projects/plot-armor-wiki.webp';
+import fareShareImage from '../../assets/projects/fareshare.webp';
 
 interface FeaturedProject {
   title: string;

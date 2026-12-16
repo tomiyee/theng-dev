@@ -14,7 +14,7 @@ import CodeIcon from '@mui/icons-material/Code';
 import EmailIcon from '@mui/icons-material/Email';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import { EMAIL, LINKEDIN_URL } from '../../utils/contact';
-import profile from '../../assets/profile.jpg';
+import profile from '../../assets/profile.webp';
 import { FC, ReactNode } from 'react';
 import HomePageSection from './HomePageSection';
 
@@ -185,7 +185,12 @@ export default AboutMeSection;
 const Portrait: FC = () => (
   <PortraitContainer>
     <PortraitRing />
-    <PortraitImage src={profile} alt="Portrait of Tommy Heng" />
+    <PortraitImage
+      src={profile}
+      width={700}
+      height={700}
+      alt="Portrait of Tommy Heng"
+    />
   </PortraitContainer>
 );
 

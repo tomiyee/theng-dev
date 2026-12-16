@@ -1,8 +1,8 @@
 import { Box, Chip, Stack, Typography, alpha, styled } from '@mui/material';
 import HomePageSection from './HomePageSection';
-import appInventorImage from '../../assets/projects/app-inventor.png';
-import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.png';
-import conservationXLabsImage from '../../assets/projects/conservation-x-labs.png';
+import appInventorImage from '../../assets/projects/app-inventor.webp';
+import tutorIntelligenceImage from '../../assets/projects/tutor-intelligence.webp';
+import conservationXLabsImage from '../../assets/projects/conservation-x-labs.webp';
 import citadelImage from '../../assets/projects/citadel.svg';
 
 interface Experience {

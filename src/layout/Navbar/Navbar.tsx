@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import './Navbar.css';
-import Pdf from '../../assets/tommy-heng-resume.pdf';
 import {
   AppBar,
   Box,
@@ -75,7 +74,7 @@ const Navbar: React.FC = () => {
               ))}
             {!isMobile && (
               <Button
-                href={Pdf}
+                href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="outlined"
@@ -122,7 +121,7 @@ const Navbar: React.FC = () => {
               </ListItem>
             </Link>
           ))}
-          <Link href={Pdf} target="_blank" onClick={closeDrawer}>
+          <Link href="/resume.pdf" target="_blank" onClick={closeDrawer}>
             <ListItem>
               <ListItemText primaryTypographyProps={{ color: 'white' }}>
                 Resume
