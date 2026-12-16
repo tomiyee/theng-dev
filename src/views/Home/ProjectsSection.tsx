@@ -70,12 +70,11 @@ const ProjectsSection: React.FC = () => {
   const theme = useTheme();
   return (
     <HomePageSection
-      light
       eyebrow="Side projects"
       title="Projects"
       subtitle="Products I design, build, and ship on my own time."
       id="projects"
-      componentProps={{ sx: { background: theme.palette.primary.dark } }}
+      componentProps={{ sx: { background: theme.palette.background.paper } }}
     >
       <Stack spacing={{ xs: 4, md: 6 }} width="100%">
         {projects.map((project, i) => (
@@ -123,7 +122,7 @@ const ProjectCard: React.FC<{ project: FeaturedProject; reverse: boolean }> = ({
       <Stack flex={1} spacing={2} width="100%">
         <Typography
           variant="overline"
-          color="secondary.light"
+          color="secondary.main"
           fontWeight={700}
           letterSpacing="0.15em"
           lineHeight={1.4}
@@ -132,7 +131,7 @@ const ProjectCard: React.FC<{ project: FeaturedProject; reverse: boolean }> = ({
         </Typography>
         <Typography
           variant="h4"
-          color="common.white"
+          color="text.primary"
           fontSize={{ xs: '1.5rem', md: '1.9rem' }}
           mt="0 !important"
         >
@@ -141,7 +140,7 @@ const ProjectCard: React.FC<{ project: FeaturedProject; reverse: boolean }> = ({
         <Typography
           variant="body1"
           lineHeight={1.75}
-          sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.75) })}
+          sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.75) })}
         >
           {description}
         </Typography>
@@ -177,10 +176,10 @@ const CardRoot = styled(Stack)(({ theme }) => ({
   padding: theme.spacing(2.5),
   borderRadius: '20px',
   background: `linear-gradient(145deg, ${alpha(
-    theme.palette.primary.main,
+    theme.palette.background.default,
     0.9,
-  )}, ${alpha(theme.palette.primary.main, 0.4)})`,
-  border: `1px solid ${alpha(theme.palette.common.white, 0.08)}`,
+  )}, ${alpha(theme.palette.background.default, 0.4)})`,
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.08)}`,
   boxShadow: `0 20px 40px ${alpha(theme.palette.common.black, 0.25)}`,
   transition: 'transform 0.25s, border-color 0.25s',
   '&:hover': {
@@ -193,8 +192,8 @@ const CardRoot = styled(Stack)(({ theme }) => ({
 const BrowserFrame = styled(Box)(({ theme }) => ({
   borderRadius: '12px',
   overflow: 'hidden',
-  background: theme.palette.primary.dark,
-  border: `1px solid ${alpha(theme.palette.common.white, 0.12)}`,
+  background: theme.palette.background.paper,
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.12)}`,
   boxShadow: `0 12px 30px ${alpha(theme.palette.common.black, 0.4)}`,
 }));
 
@@ -202,12 +201,12 @@ const Dot = styled('span')(({ theme }) => ({
   width: 10,
   height: 10,
   borderRadius: '50%',
-  background: alpha(theme.palette.common.white, 0.25),
+  background: alpha(theme.palette.text.primary, 0.25),
 }));
 
 const TagChip = styled(Chip)(({ theme }) => ({
-  color: alpha(theme.palette.common.white, 0.9),
+  color: alpha(theme.palette.text.primary, 0.9),
   fontWeight: 600,
-  background: alpha(theme.palette.common.white, 0.06),
-  border: `1px solid ${alpha(theme.palette.common.white, 0.15)}`,
+  background: alpha(theme.palette.text.primary, 0.06),
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.15)}`,
 }));

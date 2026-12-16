@@ -17,8 +17,6 @@ interface HomePageSectionProps {
   stackProps?: StackProps;
   id?: string;
   componentProps?: BoxProps;
-  /** Renders with light font */
-  light?: boolean;
 }
 
 const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
@@ -27,7 +25,6 @@ const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
   eyebrow,
   subtitle,
   id,
-  light,
   stackProps,
   componentProps,
 }) => {
@@ -45,7 +42,7 @@ const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
         {eyebrow && (
           <Typography
             variant="overline"
-            color="secondary.light"
+            color="secondary.main"
             fontWeight={700}
             letterSpacing="0.2em"
             mb={1}
@@ -59,7 +56,7 @@ const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
           textAlign="center"
           mb="2.5rem"
           fontSize={{ xs: '2rem', md: '2.6rem' }}
-          color={light ? 'white' : undefined}
+          color="text.primary"
         >
           <StyledSectionHeader>{title}</StyledSectionHeader>
         </Typography>
@@ -71,9 +68,7 @@ const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
             textAlign="center"
             fontSize={{ xs: '1rem', md: '1.15rem' }}
             sx={(theme) => ({
-              color: light
-                ? alpha(theme.palette.common.white, 0.75)
-                : 'inherit',
+              color: alpha(theme.palette.text.primary, 0.75),
             })}
           >
             {subtitle}

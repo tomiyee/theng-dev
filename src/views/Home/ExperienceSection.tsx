@@ -119,7 +119,6 @@ const formatDuration = (start: string, end: string): string => {
 
 const ExperienceSection: React.FC = () => (
   <HomePageSection
-    light
     eyebrow="Where I've worked"
     title="Experience"
     subtitle="Roles across finance, robotics, education, and conservation technology."
@@ -129,7 +128,7 @@ const ExperienceSection: React.FC = () => (
         background: `radial-gradient(circle at 85% 15%, ${alpha(
           theme.palette.secondary.main,
           0.14,
-        )} 0%, transparent 45%), ${theme.palette.primary.main}`,
+        )} 0%, transparent 45%), ${theme.palette.background.default}`,
       }),
     }}
   >
@@ -172,7 +171,7 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
       <Box>
         <Typography
           variant="h5"
-          color="common.white"
+          color="text.primary"
           fontSize={{ xs: '1.2rem', md: '1.35rem' }}
         >
           {title}
@@ -180,19 +179,19 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
         <Typography
           variant="subtitle1"
           fontWeight={600}
-          sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.9) })}
+          sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.9) })}
         >
           {company}
         </Typography>
         <Typography
           variant="body2"
-          sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.6) })}
+          sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.7) })}
         >
           {formatRange(start, end)} · {formatDuration(start, end)} · {type}
         </Typography>
         <Typography
           variant="overline"
-          color="secondary.light"
+          color="secondary.main"
           fontWeight={700}
           letterSpacing="0.12em"
           lineHeight={1.5}
@@ -204,7 +203,7 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
       <Typography
         variant="body1"
         lineHeight={1.7}
-        sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.75) })}
+        sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.75) })}
       >
         {description}
       </Typography>
@@ -221,8 +220,8 @@ const ExperienceCard: React.FC<{ experience: Experience }> = ({
 const CardRoot = styled(Stack)(({ theme }) => ({
   padding: theme.spacing(2.5),
   borderRadius: '16px',
-  background: alpha(theme.palette.primary.dark, 0.55),
-  border: `1px solid ${alpha(theme.palette.common.white, 0.08)}`,
+  background: alpha(theme.palette.background.paper, 0.55),
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.08)}`,
   boxShadow: `0 20px 40px ${alpha(theme.palette.common.black, 0.2)}`,
   transition: 'transform 0.25s, border-color 0.25s',
   '&:hover': {
@@ -238,20 +237,20 @@ const Logo = styled(Box)(({ theme }) => ({
   height: 96,
   borderRadius: '12px',
   overflow: 'hidden',
-  background: theme.palette.primary.dark,
-  border: `1px solid ${alpha(theme.palette.common.white, 0.12)}`,
+  background: theme.palette.background.paper,
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.12)}`,
   [theme.breakpoints.down('sm')]: { width: 72, height: 72 },
 }));
 
 const TagChip = styled(Chip)(({ theme }) => ({
-  color: alpha(theme.palette.common.white, 0.9),
+  color: alpha(theme.palette.text.primary, 0.9),
   fontWeight: 600,
-  background: alpha(theme.palette.common.white, 0.06),
-  border: `1px solid ${alpha(theme.palette.common.white, 0.15)}`,
+  background: alpha(theme.palette.text.primary, 0.06),
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.15)}`,
 }));
 
 const Impact = styled(Typography)(({ theme }) => ({
-  color: theme.palette.common.white,
+  color: theme.palette.text.primary,
   lineHeight: 1.6,
   paddingLeft: theme.spacing(1.5),
   borderLeft: `3px solid ${theme.palette.secondary.main}`,

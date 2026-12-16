@@ -50,7 +50,6 @@ const skillGroups: { label: string; skills: string[] }[] = [
 const AboutMeSection: FC = () => {
   return (
     <HomePageSection
-      light
       eyebrow="Who I am"
       title="About Me"
       id="about"
@@ -59,7 +58,7 @@ const AboutMeSection: FC = () => {
           background: `radial-gradient(circle at 15% 20%, ${alpha(
             theme.palette.secondary.main,
             0.18,
-          )} 0%, transparent 45%), ${theme.palette.primary.main}`,
+          )} 0%, transparent 45%), ${theme.palette.background.default}`,
         }),
       }}
     >
@@ -75,12 +74,12 @@ const AboutMeSection: FC = () => {
         <Grid item xs={12} md={7}>
           <Typography
             variant="h3"
-            color="common.white"
+            color="text.primary"
             fontSize={{ xs: '1.8rem', md: '2.2rem' }}
             pb={2}
           >
             Designing technology that{' '}
-            <Box component="span" color="secondary.light">
+            <Box component="span" color="secondary.main">
               everyone
             </Box>{' '}
             can use.
@@ -88,7 +87,7 @@ const AboutMeSection: FC = () => {
           <Typography
             variant="body1"
             lineHeight={1.8}
-            sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.8) })}
+            sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.8) })}
           >
             I am a <Strong>Frontend Engineer</Strong> with a{' '}
             <Strong>UX focus</Strong>, currently at <Strong>Citadel</Strong>{' '}
@@ -103,11 +102,11 @@ const AboutMeSection: FC = () => {
             {highlights.map(({ icon, title, desc }) => (
               <Grid item xs={12} sm={4} key={title}>
                 <HighlightCard>
-                  <Box color="secondary.light" mb={1} display="flex">
+                  <Box color="secondary.main" mb={1} display="flex">
                     {icon}
                   </Box>
                   <Typography
-                    color="common.white"
+                    color="text.primary"
                     fontWeight={700}
                     fontSize="0.95rem"
                   >
@@ -116,7 +115,7 @@ const AboutMeSection: FC = () => {
                   <Typography
                     fontSize="0.85rem"
                     sx={(theme) => ({
-                      color: alpha(theme.palette.common.white, 0.65),
+                      color: alpha(theme.palette.text.primary, 0.7),
                     })}
                   >
                     {desc}
@@ -134,7 +133,7 @@ const AboutMeSection: FC = () => {
                   fontWeight={700}
                   letterSpacing="0.15em"
                   sx={(theme) => ({
-                    color: alpha(theme.palette.common.white, 0.6),
+                    color: alpha(theme.palette.text.primary, 0.7),
                   })}
                 >
                   {label}
@@ -166,7 +165,7 @@ const AboutMeSection: FC = () => {
               color="inherit"
               startIcon={<LinkedInIcon />}
               sx={{
-                color: 'common.white',
+                color: 'text.primary',
                 borderRadius: '999px',
                 textTransform: 'none',
                 px: 2.5,
@@ -190,7 +189,7 @@ const Portrait: FC = () => (
 );
 
 const Strong = styled('strong')(({ theme }) => ({
-  color: theme.palette.common.white,
+  color: theme.palette.text.primary,
 }));
 
 const PortraitContainer = styled('div')(({ theme }) => ({
@@ -223,8 +222,8 @@ const HighlightCard = styled(Box)(({ theme }) => ({
   height: '100%',
   padding: theme.spacing(2),
   borderRadius: '12px',
-  background: alpha(theme.palette.common.white, 0.05),
-  border: `1px solid ${alpha(theme.palette.common.white, 0.1)}`,
+  background: alpha(theme.palette.text.primary, 0.05),
+  border: `1px solid ${alpha(theme.palette.text.primary, 0.1)}`,
   transition: 'border-color 0.2s, transform 0.2s',
   '&:hover': {
     borderColor: alpha(theme.palette.secondary.main, 0.7),
@@ -233,7 +232,7 @@ const HighlightCard = styled(Box)(({ theme }) => ({
 }));
 
 const SkillChip = styled(Chip)(({ theme }) => ({
-  color: theme.palette.common.white,
+  color: theme.palette.text.primary,
   fontWeight: 600,
   background: alpha(theme.palette.secondary.main, 0.18),
   border: `1px solid ${alpha(theme.palette.secondary.main, 0.6)}`,
