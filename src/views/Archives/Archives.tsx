@@ -17,15 +17,57 @@ import {
 import { Project, projectsByNewest } from '../../data/projects';
 import { linkLabel, linkToIcon } from '../../utils/links';
 
+/** Initials of up to the first two words, e.g. "Tetris AI Interface" -> "TA". */
+const initials = (title: string) =>
+  title
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase();
+
+/**
+ * Same 16:10 footprint as a screenshot, so cards without an image line up
+ * with their neighbours in the grid.
+ */
+const ImagePlaceholder: React.FC<{ title: string }> = ({ title }) => (
+  <Box
+    aria-hidden
+    display="flex"
+    alignItems="center"
+    justifyContent="center"
+    sx={(theme) => ({
+      aspectRatio: '16 / 10',
+      background: `radial-gradient(circle at 30% 20%, ${alpha(
+        theme.palette.secondary.main,
+        0.35,
+      )}, transparent 60%), linear-gradient(135deg, ${
+        theme.palette.primary.main
+      }, ${theme.palette.primary.dark})`,
+    })}
+  >
+    <Typography
+      fontWeight={800}
+      fontSize="3rem"
+      letterSpacing="0.05em"
+      sx={(theme) => ({ color: alpha(theme.palette.common.white, 0.35) })}
+    >
+      {initials(title)}
+    </Typography>
+  </Box>
+);
+
 const ArchiveItem: React.FC<{ project: Project }> = ({ project }) => {
   const { title, label, description, date, image, tags, links } = project;
   return (
     <CardRoot spacing={1.5} height="100%" sx={{ padding: 2.5 }}>
-      {image && (
-        <BrowserFrame>
+      <BrowserFrame>
+        {image ? (
           <ProjectImage src={image} alt={`${title} screenshot`} />
-        </BrowserFrame>
-      )}
+        ) : (
+          <ImagePlaceholder title={title} />
+        )}
+      </BrowserFrame>
       <Typography
         variant="overline"
         color="secondary.light"
