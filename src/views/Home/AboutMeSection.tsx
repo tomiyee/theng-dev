@@ -8,7 +8,7 @@ import {
   alpha,
   styled,
 } from '@mui/material';
-import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import DesignServicesIcon from '@mui/icons-material/DesignServices';
 import CodeIcon from '@mui/icons-material/Code';
 import EmailIcon from '@mui/icons-material/Email';
@@ -22,28 +22,32 @@ const highlights: { icon: ReactNode; title: string; desc: string }[] = [
   {
     icon: <CodeIcon />,
     title: 'Frontend Engineering',
-    desc: 'Production React and TypeScript apps, from web to mobile.',
+    desc: 'Production React, React Native, and TypeScript. Research Home merged nine apps and lifted usage 17%.',
   },
   {
     icon: <DesignServicesIcon />,
-    title: 'UX Focus',
-    desc: 'User-centric interfaces, from research to polished prototypes.',
+    title: 'UX & User Research',
+    desc: 'User testing and weekly design reviews for robot interfaces and investor tools.',
   },
   {
-    icon: <AccessibilityNewIcon />,
-    title: 'Accessibility',
-    desc: 'Making technology approachable and inclusive for everyone.',
+    icon: <AutoAwesomeIcon />,
+    title: 'AI Tooling',
+    desc: 'A research workspace AI agents can read, and AI summaries with source links.',
   },
 ];
 
 const skillGroups: { label: string; skills: string[] }[] = [
   {
     label: 'Languages',
-    skills: ['TypeScript', 'JavaScript', 'Python', 'HTML', 'CSS'],
+    skills: ['TypeScript', 'JavaScript', 'Python', 'Rust', 'SQL', 'Java'],
   },
   {
-    label: 'Frameworks & Tools',
-    skills: ['React', 'React Native', 'Node.js', 'Material UI', 'Vite', 'Git'],
+    label: 'Frontend & Mobile',
+    skills: ['React', 'React Native', 'Expo', 'Next.js', 'Material UI', 'Vite'],
+  },
+  {
+    label: 'Backend & Testing',
+    skills: ['Node.js', 'Axum', 'PostgreSQL', 'AWS', 'Cypress'],
   },
 ];
 
@@ -78,24 +82,33 @@ const AboutMeSection: FC = () => {
             fontSize={{ xs: '1.8rem', md: '2.2rem' }}
             pb={2}
           >
-            Designing technology that{' '}
+            Interfaces for complex systems, built for the{' '}
             <Box component="span" color="secondary.main">
-              everyone
+              people
             </Box>{' '}
-            can use.
+            who use them.
           </Typography>
           <Typography
             variant="body1"
             lineHeight={1.8}
             sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.8) })}
           >
-            I am a <Strong>Frontend Engineer</Strong> with a{' '}
-            <Strong>UX focus</Strong>, currently at <Strong>Citadel</Strong>{' '}
-            building research tools for investors. I have a background in
-            crafting user-centric digital experiences and a passion for
-            accessible design. My mission is to make technology accessible, and
-            I thrive on the challenge of blending cutting-edge technology with
-            intuitive design.
+            I&apos;m a <Strong>Frontend Engineer</Strong> at{' '}
+            <Strong>Citadel</Strong>, building the research tools investors use
+            every day. Before that I was <Strong>Lead UI Engineer</Strong> at
+            Tutor Intelligence, designing robot interfaces through user testing
+            and shipping the startup&apos;s first factory deployment, and I
+            built conversational-AI tooling for students at MIT App Inventor.
+          </Typography>
+          <Typography
+            variant="body1"
+            lineHeight={1.8}
+            mt={2}
+            sx={(theme) => ({ color: alpha(theme.palette.text.primary, 0.8) })}
+          >
+            I hold an <Strong>M.S. in EECS from MIT</Strong>. Outside work I
+            ship full-stack products end to end, from a Rust API with a React
+            Native app to a Next.js and PostgreSQL wiki.
           </Typography>
 
           <Grid container spacing={2} mt={2}>
