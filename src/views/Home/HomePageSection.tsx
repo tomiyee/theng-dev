@@ -11,8 +11,6 @@ import { PropsWithChildren } from 'react';
 
 interface HomePageSectionProps {
   title: string;
-  /** Small uppercase label rendered above the title */
-  eyebrow?: string;
   subtitle?: string;
   stackProps?: StackProps;
   id?: string;
@@ -22,7 +20,6 @@ interface HomePageSectionProps {
 const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
   children,
   title,
-  eyebrow,
   subtitle,
   id,
   stackProps,
@@ -39,17 +36,6 @@ const HomePageSection: React.FC<PropsWithChildren<HomePageSectionProps>> = ({
         m="auto"
         {...stackProps}
       >
-        {eyebrow && (
-          <Typography
-            variant="overline"
-            color="secondary.main"
-            fontWeight={700}
-            letterSpacing="0.2em"
-            mb={1}
-          >
-            {eyebrow}
-          </Typography>
-        )}
         <Typography
           variant="h2"
           textTransform={'uppercase'}

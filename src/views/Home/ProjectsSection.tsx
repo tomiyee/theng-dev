@@ -9,7 +9,6 @@ const ProjectsSection: React.FC = () => {
   const theme = useTheme();
   return (
     <HomePageSection
-      eyebrow="Side projects"
       title="Projects"
       subtitle="Products I design, build, and ship on my own time."
       id="projects"

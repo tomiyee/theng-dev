@@ -119,7 +119,6 @@ const formatDuration = (start: string, end: string): string => {
 
 const ExperienceSection: React.FC = () => (
   <HomePageSection
-    eyebrow="Where I've worked"
     title="Experience"
     subtitle="Roles across finance, robotics, education, and conservation technology."
     id="experience"

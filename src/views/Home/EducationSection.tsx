@@ -39,7 +39,6 @@ const coursework = [
 
 const EducationSection: React.FC = () => (
   <HomePageSection
-    eyebrow="Where I studied"
     title="Education"
     subtitle="Bachelor's and master's degrees in computer science from MIT, with a perfect GPA in both."
     id="education"
