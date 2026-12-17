@@ -1,5 +1,6 @@
 import AboutMeSection from './AboutMeSection';
 import ExperienceSection from './ExperienceSection';
+import EducationSection from './EducationSection';
 import ProjectsSection from './ProjectsSection';
 
 const Home: React.FC = () => {
@@ -7,6 +8,7 @@ const Home: React.FC = () => {
     <main>
       <AboutMeSection />
       <ExperienceSection />
+      <EducationSection />
       <ProjectsSection />
     </main>
   );
