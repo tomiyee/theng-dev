@@ -27,6 +27,7 @@ const homeLink = ['/#banner', 'Home'] as const;
 const navbarLinks = [
   ['/#about', 'About'],
   ['/#experience', 'Experience'],
+  ['/#education', 'Education'],
   ['/#projects', 'Projects'],
   ['/projects', 'All Projects'],
 ] as const;
