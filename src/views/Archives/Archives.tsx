@@ -120,7 +120,6 @@ const Archives = () => {
   return (
     <Box component="main" sx={{ background: theme.palette.background.default }}>
       <HomePageSection
-        eyebrow="Archive"
         title="All Projects"
         subtitle="Everything I have built, newest first."
         id="all-projects"

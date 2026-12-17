@@ -54,7 +54,6 @@ const skillGroups: { label: string; skills: string[] }[] = [
 const AboutMeSection: FC = () => {
   return (
     <HomePageSection
-      eyebrow="Who I am"
       title="About Me"
       id="about"
       componentProps={{
