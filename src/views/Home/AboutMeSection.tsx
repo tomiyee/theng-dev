@@ -3,7 +3,6 @@ import {
   Button,
   Chip,
   Grid,
-  Stack,
   Typography,
   alpha,
   styled,
@@ -110,56 +109,7 @@ const AboutMeSection: FC = () => {
             Native app to a Next.js and PostgreSQL wiki.
           </Typography>
 
-          <Grid container spacing={2} mt={2}>
-            {highlights.map(({ icon, title, desc }) => (
-              <Grid item xs={12} sm={4} key={title}>
-                <HighlightCard>
-                  <Box color="secondary.main" mb={1} display="flex">
-                    {icon}
-                  </Box>
-                  <Typography
-                    color="text.primary"
-                    fontWeight={700}
-                    fontSize="0.95rem"
-                  >
-                    {title}
-                  </Typography>
-                  <Typography
-                    fontSize="0.85rem"
-                    sx={(theme) => ({
-                      color: alpha(theme.palette.text.primary, 0.7),
-                    })}
-                  >
-                    {desc}
-                  </Typography>
-                </HighlightCard>
-              </Grid>
-            ))}
-          </Grid>
-
-          <Stack spacing={2} mt={4}>
-            {skillGroups.map(({ label, skills }) => (
-              <Box key={label}>
-                <Typography
-                  variant="overline"
-                  fontWeight={700}
-                  letterSpacing="0.15em"
-                  sx={(theme) => ({
-                    color: alpha(theme.palette.text.primary, 0.7),
-                  })}
-                >
-                  {label}
-                </Typography>
-                <Box display="flex" flexWrap="wrap" gap={1} mt={0.5}>
-                  {skills.map((skill) => (
-                    <SkillChip key={skill} label={skill} />
-                  ))}
-                </Box>
-              </Box>
-            ))}
-          </Stack>
-
-          <Box display="flex" flexWrap="wrap" gap={1.5} mt={4}>
+          <Box display="flex" flexWrap="wrap" gap={1.5} mt={3}>
             <Button
               href={`mailto:${EMAIL}`}
               variant="contained"
@@ -186,6 +136,55 @@ const AboutMeSection: FC = () => {
               LinkedIn
             </Button>
           </Box>
+        </Grid>
+        <Grid item xs={12}>
+          <Grid container spacing={2}>
+            {highlights.map(({ icon, title, desc }) => (
+              <Grid item xs={12} sm={4} key={title}>
+                <HighlightCard>
+                  <Box color="secondary.main" mb={1} display="flex">
+                    {icon}
+                  </Box>
+                  <Typography
+                    color="text.primary"
+                    fontWeight={700}
+                    fontSize="0.95rem"
+                  >
+                    {title}
+                  </Typography>
+                  <Typography
+                    fontSize="0.85rem"
+                    sx={(theme) => ({
+                      color: alpha(theme.palette.text.primary, 0.7),
+                    })}
+                  >
+                    {desc}
+                  </Typography>
+                </HighlightCard>
+              </Grid>
+            ))}
+          </Grid>
+          <Grid container spacing={{ xs: 2, md: 4 }} mt={{ xs: 1, md: 2 }}>
+            {skillGroups.map(({ label, skills }) => (
+              <Grid item xs={12} md={4} key={label}>
+                <Typography
+                  variant="overline"
+                  fontWeight={700}
+                  letterSpacing="0.15em"
+                  sx={(theme) => ({
+                    color: alpha(theme.palette.text.primary, 0.7),
+                  })}
+                >
+                  {label}
+                </Typography>
+                <Box display="flex" flexWrap="wrap" gap={1} mt={0.5}>
+                  {skills.map((skill) => (
+                    <SkillChip key={skill} label={skill} />
+                  ))}
+                </Box>
+              </Grid>
+            ))}
+          </Grid>
         </Grid>
       </Grid>
     </HomePageSection>
